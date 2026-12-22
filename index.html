@@ -124,7 +124,7 @@ img{display:block;max-width:100%}
 </style>
 <nav class="nav"><div class="w">
  <a class="logo" href="#home"><span class="ic"><img src="a/doctor.webp" alt=""></span>Herman Loi’s Clinic</a>
- <a class="l" href="#cabinet">Cabinet</a><a class="l" href="#quiz">Quiz</a><a class="l" href="#info">Information</a>
+ <a class="l" href="#cabinet">Cabinet</a><a class="l" href="#quiz">Quiz</a><a class="l" href="#info">Information</a><a class="l" href="#board">Leaderboard</a>
  <span class="pill" title="Coins">🪙 <b id="coinN">0</b></span>
  <button class="pill" id="meChip" title="Your doctor name">🩺 <span id="meName">Register</span></button>
  <button class="pill wait" id="waitPill" data-act="play" hidden>🕒 <span id="waitN">0</span> waiting</button>
@@ -282,6 +282,36 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="slidecard"><img src="s/s-01.jpg" alt="Title slide: How to Become a Future Herman Loi" loading="lazy"><div><div class="eyebrow">THE CLASS SLIDES</div><h3 style="font-size:26px">How to Become a Future Herman Loi</h3><div class="prog"><i id="slProg" style="width:0"></i></div><p id="slTxt" style="font-size:14px;color:var(--mut);margin:0 0 12px"></p><button class="btn b2" data-slide="1">Open the slides</button></div></div>
 </div></section>
 <style>
+#board{background:#120a2c url(a/bg-game.webp) center/cover;position:relative}
+#board::before{content:"";position:absolute;inset:0;background:#0d0820b3}
+#board .w{position:relative}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:820px;margin:10px auto 22px}
+.pod{background:#1f0f45e6;border:2px solid #5a3a9a;border-radius:18px 18px 8px 8px;padding:14px 10px;text-align:center}
+.pod img{height:70px;margin:0 auto 6px;filter:drop-shadow(0 8px 12px #0008)}
+.pod .av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;border:3px solid var(--gold);background:#1d3a5f;overflow:hidden;display:grid;place-items:end center}
+.pod .av img{height:58px;margin:0}
+.pod b{display:block;font-size:18px;overflow-wrap:anywhere}
+.pod span{font-size:13.5px;color:#d8cdf0}
+.pod .rk{font:900 30px Lato;color:var(--gold)}
+.pod{grid-row:1}.pod.p1{grid-column:2}.pod.p2{grid-column:1}.pod.p3{grid-column:3}
+.pod.p1{border-color:var(--gold);padding-top:26px;box-shadow:0 0 30px #f6c44544}
+.pod.p2{border-color:#c0c8d8}.pod.p2 .rk{color:#d6dde8}
+.pod.p3{border-color:#cd7f32}.pod.p3 .rk{color:#e09a5a}
+.lb{width:100%;border-collapse:collapse;background:#1f0f45cc;border-radius:16px;overflow:hidden;font-size:15px}
+.lb th{background:#2a1a5a;text-align:left;padding:10px 12px;font-size:13px;color:#d8cdf0}
+.lb td{padding:9px 12px;border-top:1px solid #3a2a6a}
+.lb td.n{font-weight:900}
+.lb tr.me td{background:#f6c44522}
+.lb .acc{display:flex;align-items:center;gap:8px}
+.lb .acc i{display:block;height:8px;border-radius:99px;background:var(--grn);min-width:4px}
+.bstat{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 14px;color:#d8cdf0;font-size:14px}
+.bstat .dot{width:10px;height:10px;border-radius:50%;background:#888;display:inline-block;margin-right:6px}
+.bstat .dot.on{background:var(--grn)}.bstat .dot.loc{background:var(--gold)}
+.mycard{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#1c1440;border:2px solid var(--gold);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.mycard .av{width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#1d3a5f;overflow:hidden;display:grid;place-items:end center;flex:none}
+.mycard .av img{height:52px}
+.mycard .num{text-align:center}.mycard .num b{display:block;font-size:24px;color:var(--gold)}.mycard .num span{font-size:12px;color:#d8cdf0}
+@media(max-width:600px){.lb .hide{display:none}.podium{gap:8px}.pod b{font-size:15px}}
 .reg label{display:block;font-weight:700;margin:12px 0 6px}
 .reg input{width:100%;font:16px Lato;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0b1626;color:var(--ink);min-height:44px}
 .reg input:focus{outline:3px solid var(--gold);outline-offset:1px}
@@ -290,6 +320,14 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .avs button img{height:70px}
 .avs button.on{border-color:var(--gold);box-shadow:0 0 0 3px #f6c44555}
 </style>
+<section class="sec" id="board"><div class="w">
+ <div class="eyebrow">HALL OF DOCTORS</div>
+ <h2>Leader<span class="g">board</span></h2>
+ <p class="lead" style="color:#d8cdf0">Ranked by patients cured, then by accuracy (cured out of all patients treated). Your best stays on the board.</p>
+ <div class="bstat" id="bstat"><span><span class="dot"></span>Connecting to the leaderboard…</span></div>
+ <div class="podium" id="podium"></div>
+ <div style="overflow-x:auto"><table class="lb"><thead><tr><th>#</th><th>Doctor</th><th>Cured</th><th class="hide">Treated</th><th>Accuracy</th><th class="hide">Points</th></tr></thead><tbody id="lbody"></tbody></table></div>
+</div></section>
 <footer><div class="w"><span>A learning game for Form 5 Chemistry, 5.4 Medicines. Patients are made up. Characters, backgrounds and most photos come from the class slides (photos from Wikimedia Commons). Extra photos from Wikimedia Commons: green tea by Robert Donovan (CC BY 2.0); lavender by Sten Porse, grape seeds by Agne27 and morphine vial by Vaprotan (CC BY-SA 3.0); streptomycin flasks in Waksman’s laboratory (public domain). Real medicine must be prescribed by a doctor.</span><span>Progress is saved in this browser.</span></div><div class="w" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);justify-content:center;text-align:center;color:var(--ink);font-weight:700">© 2027 Class 5S1 · Jeriel, Kelvin, Isaac, Alfred and Evan · All rights reserved.</div></footer>
 
 <style>
@@ -964,7 +1002,7 @@ function result(bad,okv){
  let pts=Math.round(100*(okv||0))-S.refN*20-(okv?missed.length*5:0);pts=Math.max(0,pts);if(S.retry)pts=Math.round(pts/2);
  const good=!bad&&okv>=1;
  if(bad){G.stats.failed++;if(bad.f==='dead')G.stats.died++}else G.stats.cured++;
- const coins=Math.round(pts/5);G.stats.pts+=pts;G.coins+=coins;save();
+ const coins=Math.round(pts/5);G.stats.pts+=pts;G.coins+=coins;save();pushScore();
  const hpEnd=bad?(bad.f==='none'?S.hp:FHP[bad.f]):good?100:80;
  const mood=bad?FM[bad.f]:'happy';
  const title=bad?(bad.title||FT[bad.f]):good?`${name} is cured!`:`${name} feels a bit better`;
@@ -1063,20 +1101,68 @@ let regAv='doctor';
 function avImg(a){return `<img src="a/${AVS.includes(a)?a:'doctor'}.webp" alt="">`}
 function openReg(){
  const p=G.profile||{};regAv=p.av||'doctor';
- openOv(p.name?'Your doctor account':'Register your doctor account',`<form class="reg" id="regForm" novalidate><p style="margin-top:0">Create your doctor name. It appears in the top bar and your progress is saved on this device. No password is needed.</p>
+ openOv(p.name?'Your doctor account':'Register your doctor account',`<form class="reg" id="regForm" novalidate><p style="margin-top:0">Create a doctor name to save your results and join the leaderboard. No password is needed.</p>
  <label for="rgName">Doctor name</label><input id="rgName" maxlength="20" autocomplete="nickname" placeholder="e.g. Dr. Aina" value="${esc(p.name||'')}" required>
  <label for="rgCls">Class (optional)</label><input id="rgCls" maxlength="16" placeholder="e.g. 5 Sains 1" value="${esc(p.cls||'')}">
  <label>Choose your badge</label><div class="avs">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===regAv?'on':''}" aria-label="${a}" aria-pressed="${a===regAv}">${avImg(a)}</button>`).join('')}</div>
  <p id="rgErr" style="color:#ffb0a6;min-height:1.4em;margin:10px 0 0"></p>
- <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="submit">${p.name?'Save changes':'Create account'}</button>${p.name?'':'<button class="btn o" type="button" data-act="guest">Play as guest</button>'}</div>
+ <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Your doctor name, class and results appear on the leaderboard for everyone who plays.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="submit">${p.name?'Save changes':'Create account'}</button>${p.name?'':'<button class="btn o" type="button" data-act="guest">Play as guest</button>'}</div>
  </form>`);
  setTimeout(()=>$('#rgName')?.focus(),50);
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='regForm')return;e.preventDefault();
  const n=$('#rgName').value.trim().replace(/\s+/g,' '),c=$('#rgCls').value.trim();
  if(n.length<2){$('#rgErr').textContent='Please enter a doctor name of at least 2 letters.';$('#rgName').focus();return}
- const isNew=!G.profile;G.profile={name:n,cls:c,av:regAv};save();closeOv();toast(isNew?`Welcome, ${n}!`:'Account saved');paintMe();
+ const isNew=!G.profile;G.profile={name:n,cls:c,av:regAv};save();closeOv();toast(isNew?`Welcome, ${n}!`:'Account saved');paintMe();pushScore();renderBoard();
 });
+const SB_URL='https://brnyrwfbmppgitfywifo.supabase.co',SB_KEY='sb_publishable_cWAlQVGTX7DWm-_o_HZiiA_I2r2nIWW',SBK='hlsb-auth';
+let ROWS=[],BST='wait',ME=null,writing=false,again=false;
+function sbGet(){try{return JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){return null}}
+function sbSet(j){const a={token:j.access_token,refresh:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),id:j.user?.id};try{localStorage.setItem(SBK,JSON.stringify(a))}catch(e){}return a}
+async function sbAuth(){
+ let a=sbGet();
+ if(a&&a.token&&a.exp>Date.now()/1000+60)return a;
+ const h={apikey:SB_KEY,'Content-Type':'application/json'};
+ if(a&&a.refresh){const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:h,body:JSON.stringify({refresh_token:a.refresh})});if(r.ok){const j=await r.json();const n=sbSet(j);if(!n.id)n.id=a.id;return n}}
+ const r=await fetch(SB_URL+'/auth/v1/signup',{method:'POST',headers:h,body:JSON.stringify({data:{}})});
+ if(!r.ok)throw new Error('signup '+r.status);
+ return sbSet(await r.json());
+}
+function myRow(){const s=G.stats,t=s.cured+s.failed;return {name:G.profile.name,cls:G.profile.cls||'',av:G.profile.av||'doctor',cured:s.cured,treated:t,acc:t?Math.round(s.cured/t*100):0,pts:s.pts}}
+async function sbLoad(){
+ try{const r=await fetch(SB_URL+'/rest/v1/leaderboard?select=id,name,cls,av,cured,treated,acc,pts&order=cured.desc,acc.desc,pts.desc&limit=100',{headers:{apikey:SB_KEY}});if(!r.ok)throw 0;ROWS=await r.json();if(BST!=='err')BST='live'}
+ catch(e){BST='off'}
+ renderBoard();
+}
+async function pushScore(){
+ if(!G.profile||BST==='off')return renderBoard();
+ if(writing){again=true;return}
+ writing=true;
+ try{const a=await sbAuth();ME=a.id;
+  const r=await fetch(SB_URL+'/rest/v1/leaderboard',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+a.token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:a.id,...myRow(),updated_at:new Date().toISOString()})});
+  if(!r.ok)throw new Error('save '+r.status);
+  BST='live';await sbLoad();
+ }catch(e){if(BST!=='off')BST='err'}
+ writing=false;renderBoard();if(again){again=false;pushScore()}
+}
+function renderBoard(){
+ const chip=$('#meName');if(chip)chip.textContent=G.profile?G.profile.name:'Register';
+ let rows=ROWS.map(r=>({...r}));
+ const mine=G.profile?myRow():null;
+ if(mine){const i=ME?rows.findIndex(r=>r.id===ME):-1;if(i>=0)rows[i]={...mine,id:ME,me:1};else rows.push({...mine,id:'me',me:1})}
+ rows=rows.filter(r=>r&&r.name).sort((a,b)=>(b.cured||0)-(a.cured||0)||(b.acc||0)-(a.acc||0)||(b.pts||0)-(a.pts||0));
+ const st={wait:['','Connecting to the leaderboard…'],live:['on','Live leaderboard · shared with everyone who plays on the website'],off:['loc','The shared leaderboard can’t load on this page. Open it on the website: <a href="https://jeriel01.github.io/herman-loi-clinic/#board" target="_blank" rel="noopener" style="color:var(--gold)">jeriel01.github.io/herman-loi-clinic</a>. Your own results are shown below.'],err:['loc','Your score couldn’t be saved just now. It will try again after your next patient.']}[BST];
+ $('#bstat').innerHTML=`<span><span class="dot ${st[0]}"></span>${st[1]}</span>`;
+ const top=rows.slice(0,3),ord=[1,0,2],icons=['trophy','medal','medal'];
+ $('#podium').innerHTML=top.length?ord.filter(i=>top[i]).map(i=>{const r=top[i];return `<div class="pod p${i+1}" style="min-height:${[230,200,180][i]}px"><img src="a/${icons[i]}.webp" alt=""><div class="rk">${i+1}</div><div class="av">${avImg(r.av)}</div><b>${esc(r.name)}${r.me?' (you)':''}</b><span>${r.cured||0} cured · ${r.acc||0}%</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;color:#d8cdf0">No doctors yet. Treat a patient to be the first!</p>';
+ $('#lbody').innerHTML=rows.slice(0,100).map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td class="n">${esc(r.name)}${r.me?' (you)':''}${r.cls?`<br><small style="font-weight:400;color:#d8cdf0">${esc(r.cls)}</small>`:''}</td><td>${r.cured||0}</td><td class="hide">${r.treated||0}</td><td><span class="acc"><i style="width:${Math.max(4,(r.acc||0)*.6)}px"></i>${r.acc||0}%</span></td><td class="hide">${r.pts||0}</td></tr>`).join('');
+}
+async function boardInit(){
+ ME=sbGet()?.id||null;renderBoard();
+ await sbLoad();
+ setInterval(()=>{if(document.visibilityState==='visible')sbLoad()},30000);
+ if(G.profile)pushScore();
+}
 function paintMe(){const c=$('#meName');if(c)c.textContent=G.profile?G.profile.name:'Register'}
 
 /* ---------- boot ---------- */
@@ -1086,7 +1172,7 @@ function start(d){
  if(!s){try{const old=JSON.parse(localStorage.getItem('hlclinic-v1')||'null');if(old&&old.inv){s={inv:old.inv}}}catch(e){}}
  if(s)G=Object.assign(G,s,{stats:Object.assign({},G.stats,s.stats||{})});
  G.queue=(G.queue||[]).filter(q=>P[q.i]);
- paintTopic();paint();sweep();paintMe();
+ paintTopic();paint();sweep();paintMe();boardInit();
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
