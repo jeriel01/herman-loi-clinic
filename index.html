@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herman Loi’s clinic room</title>
+<meta name="claude:search" content="A learning game website for Form 5 Chemistry 5.4 Medicines, styled after the How to Become a Future Herman Loi slides. Players earn coins in quizzes, buy medicines in the cabinet, study each medicine with a YouTube video button, then treat randomly generated patients at the Daifu’s herbal shop or Herman Loi’s hospital using a doctor’s checklist. Dark navy and purple-gold game look with 3D doctor characters, a waiting room and try-again results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0d1828;--card:#15243a;--line:#2a4262;--ink:#eef3fa;--mut:#a9b8c8;--gold:#f6c445;--blue:#4a90e2;--blue2:#2f7de1;--red:#e0574a;--grn:#4fb07a;--parch:#efe3c8;--brown:#3b2a1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--navy);color:var(--ink);font:16.5px/1.55 Lato,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.08;margin:0;font-weight:900}
+button{font:700 15px Lato,Arial,sans-serif;cursor:pointer;min-height:44px;border-radius:12px;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.eyebrow{font:700 12px Lato,sans-serif;color:var(--gold);letter-spacing:.12em;margin-bottom:8px}
+.g{color:var(--gold)}.b{color:var(--blue)}
+.btn{background:var(--gold);color:#2a1a00;padding:11px 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;justify-content:center}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.b2{background:var(--blue2);color:#fff}.btn.gr{background:var(--grn);color:#fff}.btn.rd{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 38%,#1d3a5f 0%,#0d1828 55%,#060c16 100%);display:grid;place-items:center;text-align:center;padding:20px;transition:opacity .6s,transform .6s;overflow:hidden;cursor:pointer}
+#splash.off{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash::before{content:"";position:absolute;inset:-20%;background:url(a/bg-navy.webp) center/cover;opacity:.45;animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translateY(-6%)}}
+.sp{position:relative}
+.emb{width:min(330px,62vmin);height:auto;display:block;margin:0 auto 10px;overflow:visible;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 18px 40px #000a)}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.emb .rt{transform-origin:200px 200px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.emb .up{animation:rise .9s .45s cubic-bezier(.2,1.2,.4,1) both}
+.emb .up2{animation:rise .9s .65s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise{0%{transform:translateY(60px);opacity:0}100%{transform:none;opacity:1}}
+.emb .shine{animation:shine 2.6s 1s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-420px)}60%,100%{transform:translateX(420px)}}
+.emb .tw{animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.sp h1{font-size:clamp(30px,5.4vw,52px);animation:fadeup .8s .8s both;letter-spacing:.01em}
+.sp h1 span{background:linear-gradient(90deg,#4a90e2,#9fd0ff,#4a90e2);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sheen 3s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.sp .tag2{color:var(--gold);font:700 13px Lato;letter-spacing:.2em;margin:4px 0 6px;animation:fadeup .8s 1s both}
+.sp .tip{color:var(--mut);margin:0 0 14px;min-height:1.5em;animation:fadeup .8s 1.1s both}
+@keyframes fadeup{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+.load{width:min(280px,64vw);height:8px;border-radius:99px;background:#24384f;margin:0 auto;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.load i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6c445,#ffe28a,#f6c445);border-radius:99px;animation:ld 4.8s ease forwards}
+@keyframes ld{to{width:100%}}
+.skip{display:block;margin-top:14px;color:#6f86a0;font-size:12.5px;animation:fadeup .8s 1.4s both}
+#rotate{position:fixed;inset:0;z-index:99;background:#0b1626;display:none;place-items:center;text-align:center;padding:24px}
+#rotate.on{display:grid}
+.phone{width:70px;height:120px;border:5px solid var(--gold);border-radius:14px;margin:0 auto 20px;position:relative;animation:rot 2.2s ease-in-out infinite}
+.phone::after{content:"";position:absolute;bottom:8px;left:50%;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:var(--gold)}
+@keyframes rot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate h2{font-size:26px;margin-bottom:8px}
+#rotate p{color:var(--mut);margin:0 0 18px;max-width:34ch}
+</style>
+<div id="splash" role="status" aria-label="Loading Herman Loi’s Clinic Room"><div class="sp">
+<svg class="emb" viewBox="0 0 400 400" aria-hidden="true">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".3" stop-color="#f6c445"/><stop offset=".6" stop-color="#b8860b"/><stop offset="1" stop-color="#f6d46a"/></linearGradient>
+  <radialGradient id="inner" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#2f5d92"/><stop offset=".6" stop-color="#16324f"/><stop offset="1" stop-color="#0a1626"/></radialGradient>
+  <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e65a4c"/><stop offset="1" stop-color="#9e2218"/></linearGradient>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="ic"><circle cx="200" cy="200" r="150"/></clipPath>
+  <clipPath id="ic2"><path d="M50 200a150 150 0 0 0 300 0V-40H50z"/></clipPath>
+  <path id="tp" d="M200 200m-166 0a166 166 0 1 1 332 0"/>
+  <path id="bp" d="M200 200m-166 0a166 166 0 0 0 332 0"/>
+ </defs>
+ <circle cx="200" cy="200" r="196" fill="url(#gold)"/>
+ <circle cx="200" cy="200" r="186" fill="#0d1828"/>
+ <g class="rt"><circle cx="200" cy="200" r="182" fill="none" stroke="#f6c445" stroke-width="1.5" stroke-dasharray="2 7" opacity=".7"/></g>
+ <text font-family="Lato,Arial" font-weight="900" font-size="25" letter-spacing="4" fill="url(#gold)"><textPath href="#tp" startOffset="50%" text-anchor="middle">HERMAN LOI’S CLINIC ROOM</textPath></text>
+ <text font-family="Lato,Arial" font-weight="700" font-size="15" letter-spacing="5" fill="#cfdbe8"><textPath href="#bp" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">FORM 5 · CHEMISTRY · 5.4 MEDICINES</textPath></text>
+ <g fill="#f6c445"><path d="M27 200l5-5 5 5-5 5z"/><path d="M363 200l5-5 5 5-5 5z"/></g>
+ <circle cx="200" cy="200" r="154" fill="url(#gold)"/>
+ <circle cx="200" cy="200" r="150" fill="url(#inner)"/>
+ <g clip-path="url(#ic)">
+  <circle cx="200" cy="170" r="120" fill="#4a90e2" opacity=".18"/>
+  <g opacity=".9"><rect x="176" y="58" width="48" height="140" rx="10" fill="#e0574a"/><rect x="130" y="104" width="140" height="48" rx="10" fill="#e0574a"/><rect x="182" y="64" width="12" height="128" rx="6" fill="#fff" opacity=".25"/></g>
+  <path d="M86 260c-4-40 14-74 44-92-18 24-26 52-24 86z" fill="#4fb07a"/><path d="M96 262c8-34 28-58 56-68-22 20-36 42-42 70z" fill="#3e8f3e"/>
+  <path d="M300 250c18-30 18-62 6-86 2 28-4 56-20 82z" fill="#4fb07a" opacity=".9"/>
+  <path d="M40 300h320v60H40z" fill="#0a1626" opacity=".6"/>
+  <rect class="shine" x="-60" y="40" width="90" height="320" fill="url(#sh)" transform="skewX(-18)"/>
+ </g>
+ <g clip-path="url(#ic2)">
+  <image class="up" href="a/daifu.webp" x="38" y="112" width="190" height="236"/>
+  <image class="up2" href="a/doctor.webp" x="140" y="36" width="240" height="320"/>
+ </g>
+ <g transform="translate(0 -22)">
+  <path d="M78 300l-22 14 22 14-6 12h40v-40z" fill="#7a1a12"/><path d="M322 300l22 14-22 14 6 12h-40v-40z" fill="#7a1a12"/>
+  <path d="M92 290h216l-8 22 8 22H92l8-22z" fill="url(#rib)" stroke="#f6c445" stroke-width="2"/>
+  <text x="200" y="320" text-anchor="middle" font-family="Lato,Arial" font-weight="900" font-size="16" letter-spacing="2.5" fill="#fff">TRADITIONAL · MODERN</text>
+ </g>
+ <g fill="#fff6c8"><path class="tw" d="M330 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="tw" style="animation-delay:.6s" d="M74 110l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="tw" style="animation-delay:1.1s" d="M318 250l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
+<div class="tag2">HOW TO BECOME A FUTURE</div>
+<h1>Herman Loi’s <span>Clinic Room</span></h1>
+<p class="tip" id="tip">Stocking the medicine cabinet…</p>
+<div class="load"><i></i></div><span class="skip">Tap anywhere to skip</span>
+</div></div>
+<div id="rotate" role="dialog" aria-modal="true" aria-label="Rotate your phone"><div><div class="phone"></div><h2>Turn your phone sideways</h2><p>The clinic works best in landscape. Rotate your phone to see the doctor, the patient and your checklist together.</p><button class="btn o" id="rotOk">Continue anyway</button></div></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:#0d1828e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:6px;min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.logo span.ic{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#1d3a5f;overflow:hidden;display:grid;place-items:end center}
+.logo span.ic img{height:36px}
+.nav a.l{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px;border-radius:10px}
+.nav a.l:hover{background:var(--card)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px;min-height:40px}
+.pill.wait{border-color:var(--red);color:#ffb0a6}
+@media(max-width:760px){.nav a.l{display:none}}
+</style>
+<nav class="nav"><div class="w">
+ <a class="logo" href="#home"><span class="ic"><img src="a/doctor.webp" alt=""></span>Herman Loi’s Clinic</a>
+ <a class="l" href="#cabinet">Cabinet</a><a class="l" href="#quiz">Quiz</a><a class="l" href="#info">Information</a><a class="l" href="#board">Leaderboard</a>
+ <span class="pill" title="Coins">🪙 <b id="coinN">0</b></span>
+ <button class="pill" id="meChip" title="Your doctor account">🩺 <span id="meName">Register</span></button>
+ <button class="pill wait" id="waitPill" data-act="play" hidden>🕒 <span id="waitN">0</span> waiting</button>
+ <button class="btn" data-act="play">Play</button>
+</div></nav>
+
+<style>
+.hero{position:relative;background:#0b1626 url(a/bg-navy.webp) center/cover;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:center;min-height:min(640px,calc(100vh - 62px));padding-top:30px;padding-bottom:30px}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 .b{display:block}
+.hero p{font-size:19px;color:#cfdbe8;max-width:52ch;margin:16px 0 22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cast{position:relative;height:min(520px,70vh);min-height:340px}
+.cast img{position:absolute;filter:drop-shadow(0 18px 30px #0009)}
+.cast .doc{height:92%;right:0;bottom:0;animation:bob 5s ease-in-out infinite}
+.cast .dai{height:58%;left:-2%;bottom:0;z-index:2;animation:bob 6s ease-in-out infinite .8s}
+.cast .pil{height:22%;right:0;top:4%;animation:bob 4s ease-in-out infinite .3s}
+.cast .fl{height:13%;left:18%;top:8%;animation:bob 4.5s ease-in-out infinite 1s}
+.cast .glow{position:absolute;inset:18% 10% 0 20%;background:radial-gradient(closest-side,#4a90e255,transparent);filter:blur(10px)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stats b{display:block;font-size:30px;color:var(--gold)}
+.stats span{font-size:13.5px;color:var(--mut)}
+.scrollhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:var(--mut);font-size:13px;animation:bob 2s infinite}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.cast{height:330px}}
+</style>
+<header class="hero" id="home"><div class="w">
+ <div>
+  <div class="eyebrow">FORM 5 CHEMISTRY · 5.4 MEDICINES</div>
+  <h1>Welcome to <span class="b">Herman Loi’s Clinic Room</span></h1>
+  <p>Study traditional and modern medicines, earn coins in quizzes, stock your medicine cabinet, then treat patients. Each one sees the Daifu first. If herbs won’t do, send them to the hospital.</p>
+  <div class="cta"><button class="btn" data-act="play">▶ Start the clinic</button><a class="btn o" href="#cabinet">Open the cabinet</a></div>
+  <div class="stats"><div><b id="stCases">0</b><span>patient stories</span></div><div><b id="stCured">0</b><span>patients cured</span></div><div><b id="stFail">0</b><span>failed or left untreated</span></div></div>
+ </div>
+ <div class="cast" aria-hidden="true"><div class="glow"></div><img class="dai" src="a/daifu.webp" alt=""><img class="doc" src="a/doctor.webp" alt=""><img class="pil" src="a/pill.webp" alt=""><img class="fl" src="a/flask.webp" alt=""></div>
+</div><div class="scrollhint">Scroll down ↓</div></header>
+
+<style>
+.sec{padding:60px 0}
+.sec h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.sec .lead{color:var(--mut);font-size:18px;max-width:66ch;margin:0 0 22px}
+#cabinet{background:#0b1626 url(a/bg-pharm.webp) center/cover;position:relative}
+#cabinet::before{content:"";position:absolute;inset:0;background:#0b1626d9}
+#cabinet .w{position:relative}
+.cabhd{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.wallet{display:flex;align-items:center;gap:12px;background:#1c1440;border:2px solid #5a3a9a;border-radius:16px;padding:10px 16px}
+.wallet b{font-size:30px;color:var(--gold);display:block;line-height:1}
+.wallet span{font-size:13px;color:var(--mut)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:#fff;color:#1e2e3e;border:3px solid transparent;border-radius:16px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative}
+.item:hover{border-color:var(--gold)}
+.item img{width:100%;height:100px;object-fit:cover;border-radius:10px}
+.item b{font-size:15px;line-height:1.15}
+.item small{font-size:12px;color:#5a6b7c}
+.item .row2{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-weight:900;font-size:14px}
+.item .st{background:#16324f;color:#fff;border-radius:99px;padding:2px 9px;font-size:12.5px}
+.item .st.z{background:#e0574a}
+.item .pr{color:#9a6a00}
+.item .tag{position:absolute;top:12px;left:12px;font:900 11px Lato;padding:2px 8px;border-radius:99px;background:#3e8f3e;color:#fff}
+.item .tag.m{background:#2f7de1}
+.need{margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#1c1440;border:1px solid #5a3a9a;border-radius:16px;padding:14px 18px}
+.need img{height:56px}
+.need p{margin:0;flex:1;min-width:240px}
+</style>
+<section class="sec" id="cabinet"><div class="w">
+ <div class="cabhd"><div><div class="eyebrow">STEP 1 · STOCK UP</div><h2>Medicine <span class="b">cabinet</span></h2><p class="lead" style="margin:0">Tap a medicine to buy it. Every patient you treat uses up 1 of what you give, even if the treatment fails. When something runs out, it is gone until you buy more.</p></div><div class="wallet"><img src="a/medal.webp" alt="" style="height:52px"><div><b id="coinBig">0</b><span>coins</span></div></div></div>
+ <div class="shelf" id="shelf"></div>
+ <div class="need"><img src="a/trophy.webp" alt=""><p><b>Need more coins?</b> Complete the quizzes below to earn coins, then come back and buy the medicines you need. Studying each medicine and watching its video earns a little too.</p><a class="btn" href="#quiz">Go to the quiz ↓</a></div>
+</div></section>
+
+<style>
+#quiz{background:#1a0b3a url(a/bg-game.webp) center/cover}
+.qz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lvl{background:#1f0f45cc;border:2px solid #5a3a9a;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.lvl h3{font-size:28px}
+.lvl .tag{display:inline-block;font:900 12px Lato;padding:3px 10px;border-radius:99px;background:var(--grn);color:#fff;align-self:flex-start}
+.lvl.m .tag{background:var(--blue2)}.lvl.h .tag{background:var(--red)}
+.lvl p{margin:0;color:#d8cdf0;font-size:15px;flex:1}
+.lvl .big{font:900 34px Lato;color:var(--gold)}
+@media(max-width:860px){.qz{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="quiz"><div class="w">
+ <div class="eyebrow">STEP 2 · EARN COINS</div>
+ <h2>Quiz for <span class="g">coins</span></h2>
+ <p class="lead" style="color:#d8cdf0">Every correct answer earns coins, and passing earns a bonus. Harder quizzes pay more. Retake them as often as you like.</p>
+ <div class="qz" id="qz"></div>
+</div></section>
+
+<style>
+#info{background:linear-gradient(#0d1828,#101f33)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.tabs button{flex:none;background:var(--card);border:2px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:8px}
+.tabs button img{height:30px}
+.tabs button.on{border-color:var(--gold);background:#1d3a5f}
+.topic{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.topic .th{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:end;background-size:cover;background-position:center;min-height:170px;position:relative}
+.topic .th::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1828ee,#0d182866)}
+.topic .th>*{position:relative}
+.topic .th div{padding:20px}
+.topic .th h3{font-size:clamp(26px,3.4vw,36px)}
+.topic .th p{margin:6px 0 0;color:#cfdbe8;max-width:60ch}
+.topic .th img{height:170px;justify-self:center;filter:drop-shadow(0 10px 14px #0008)}
+.topic .tb{padding:16px 18px 20px}
+.topic.paper{background:#f5ecd8;color:var(--brown);border-color:#cdb990}
+.topic.paper .th::before{background:linear-gradient(90deg,#f5ecd8f2,#f5ecd880)}
+.topic.paper .th h3{font-family:"Libre Baskerville",Georgia,serif;color:var(--brown)}
+.topic.paper .th p{color:#6e5642}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flow span{flex:1;min-width:150px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14.5px}
+.paper .flow span{background:#fffaf0;border-color:#d9c79f}
+.bar{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#0f1d30;overflow:hidden}
+.paper .bar{background:#fffaf0;border-color:#d9c79f}
+.bar>button{width:100%;display:flex;align-items:center;gap:12px;background:none;padding:8px 12px;text-align:left}
+.bar>button img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.bar>button b{display:block;font-size:17px}
+.bar>button small{color:var(--mut);font-weight:400;font-size:13px}
+.paper .bar>button small{color:#6e5642}
+.bar>button .chev{margin-left:auto;font-size:20px;transition:transform .2s}
+.bar.open>button .chev{transform:rotate(180deg)}
+.bar .bb{display:none;padding:4px 14px 14px;grid-template-columns:220px minmax(0,1fr);gap:16px}
+.bar.open .bb{display:grid}
+.bar .bb img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.bar .bb h5{margin:8px 0 2px;font-size:13px;color:var(--blue);letter-spacing:.04em}
+.paper .bar .bb h5{color:#b23a2b}
+.bar .bb p{margin:0 0 4px}
+.yt{display:inline-flex;align-items:center;gap:8px;background:#e0302a;color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 16px;margin-top:10px;min-height:44px}
+.yt svg{width:22px;height:22px}
+.earned{font-size:13px;color:var(--grn);font-weight:700;margin-left:8px}
+.mq{margin-top:18px;background:#1c1440;border:1px solid #4a2f8a;border-radius:16px;padding:14px 16px;color:var(--ink)}
+.mq h4{margin:0 0 6px;color:var(--gold);font-family:Lato,sans-serif}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ans button{text-align:left;background:#2a1a5a;border:2px solid #5a3a9a;padding:10px 12px;color:#fff;font-weight:700}
+.ans button.r{background:var(--grn);border-color:var(--grn)}
+.ans button.w{background:#7a2a2a;border-color:var(--red)}
+.slidecard{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px;align-items:center;margin-top:18px;background:#0b1626;border:1px solid var(--line);border-radius:20px;padding:16px}
+.slidecard img{border-radius:12px;border:1px solid var(--line)}
+.prog{height:10px;border-radius:99px;background:#24384f;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--gold)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mini>div{border-radius:12px;padding:10px 12px;background:#ffffff10;border:1px solid var(--line);font-size:14.5px}
+.mini img{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.mini b{display:block}
+@media(max-width:700px){.bar .bb{grid-template-columns:1fr}.topic .th{grid-template-columns:1fr 110px}.topic .th img{height:120px}.ans{grid-template-columns:1fr}.slidecard{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13.5px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="sec" id="info"><div class="w">
+ <div class="eyebrow">STEP 3 · STUDY</div>
+ <h2>Medicine <span class="b">information</span></h2>
+ <p class="lead">Pick a topic, then open each medicine bar to read it and watch its video. Answer the topic question at the bottom for bonus coins.</p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div id="topic"></div>
+ <div class="slidecard"><img src="s/s-01.jpg" alt="Title slide: How to Become a Future Herman Loi" loading="lazy"><div><div class="eyebrow">THE CLASS SLIDES</div><h3 style="font-size:26px">How to Become a Future Herman Loi</h3><div class="prog"><i id="slProg" style="width:0"></i></div><p id="slTxt" style="font-size:14px;color:var(--mut);margin:0 0 12px"></p><button class="btn b2" data-slide="1">Open the slides</button></div></div>
+</div></section>
+<style>
+#board{background:#120a2c url(a/bg-game.webp) center/cover;position:relative}
+#board::before{content:"";position:absolute;inset:0;background:#0d0820b3}
+#board .w{position:relative}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:820px;margin:10px auto 22px}
+.pod{background:#1f0f45e6;border:2px solid #5a3a9a;border-radius:18px 18px 8px 8px;padding:14px 10px;text-align:center}
+.pod img{height:70px;margin:0 auto 6px;filter:drop-shadow(0 8px 12px #0008)}
+.pod .av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;border:3px solid var(--gold);background:#1d3a5f;overflow:hidden;display:grid;place-items:end center}
+.pod .av img{height:58px;margin:0}
+.pod b{display:block;font-size:18px;overflow-wrap:anywhere}
+.pod span{font-size:13.5px;color:#d8cdf0}
+.pod .rk{font:900 30px Lato;color:var(--gold)}
+.pod{grid-row:1}.pod.p1{grid-column:2}.pod.p2{grid-column:1}.pod.p3{grid-column:3}
+.pod.p1{border-color:var(--gold);padding-top:26px;box-shadow:0 0 30px #f6c44544}
+.pod.p2{border-color:#c0c8d8}.pod.p2 .rk{color:#d6dde8}
+.pod.p3{border-color:#cd7f32}.pod.p3 .rk{color:#e09a5a}
+.lb{width:100%;border-collapse:collapse;background:#1f0f45cc;border-radius:16px;overflow:hidden;font-size:15px}
+.lb th{background:#2a1a5a;text-align:left;padding:10px 12px;font-size:13px;color:#d8cdf0}
+.lb td{padding:9px 12px;border-top:1px solid #3a2a6a}
+.lb td.n{font-weight:900}
+.lb tr.me td{background:#f6c44522}
+.lb .acc{display:flex;align-items:center;gap:8px}
+.lb .acc i{display:block;height:8px;border-radius:99px;background:var(--grn);min-width:4px}
+.bstat{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 14px;color:#d8cdf0;font-size:14px}
+.bstat .dot{width:10px;height:10px;border-radius:50%;background:#888;display:inline-block;margin-right:6px}
+.bstat .dot.on{background:var(--grn)}.bstat .dot.loc{background:var(--gold)}
+.mycard{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#1c1440;border:2px solid var(--gold);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.mycard .av{width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#1d3a5f;overflow:hidden;display:grid;place-items:end center;flex:none}
+.mycard .av img{height:52px}
+.mycard .num{text-align:center}.mycard .num b{display:block;font-size:24px;color:var(--gold)}.mycard .num span{font-size:12px;color:#d8cdf0}
+@media(max-width:600px){.lb .hide{display:none}.podium{gap:8px}.pod b{font-size:15px}}
+.reg label{display:block;font-weight:700;margin:12px 0 6px}
+.reg input{width:100%;font:16px Lato;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0b1626;color:var(--ink);min-height:44px}
+.reg input:focus{outline:3px solid var(--gold);outline-offset:1px}
+.avs{display:flex;gap:10px;flex-wrap:wrap}
+.avs button{width:76px;height:76px;border-radius:50%;background:#1d3a5f;border:3px solid var(--line);overflow:hidden;display:grid;place-items:end center;padding:0}
+.avs button img{height:70px}
+.avs button.on{border-color:var(--gold);box-shadow:0 0 0 3px #f6c44555}
+</style>
+<section class="sec" id="board"><div class="w">
+ <div class="eyebrow">HALL OF DOCTORS</div>
+ <h2>Leader<span class="g">board</span></h2>
+ <p class="lead" style="color:#d8cdf0">Ranked by patients cured, then by accuracy (cured out of all patients treated). Your best stays on the board.</p>
+ <div class="bstat" id="bstat"><span><span class="dot"></span>Connecting to the leaderboard…</span></div>
+ <div class="podium" id="podium"></div>
+ <div style="overflow-x:auto"><table class="lb"><thead><tr><th>#</th><th>Doctor</th><th>Cured</th><th class="hide">Treated</th><th>Accuracy</th><th class="hide">Points</th></tr></thead><tbody id="lbody"></tbody></table></div>
+</div></section>
+<footer><div class="w"><span>A learning game for Form 5 Chemistry, 5.4 Medicines. Patients are made up. Characters, backgrounds and photos come from the class slides (photos from Wikimedia Commons); grape seed, green tea, lavender, morphine and streptomycin are drawn illustrations. Real medicine must be prescribed by a doctor.</span><span>Progress is saved in this browser.</span></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:#050b14e8;display:none;overflow:auto;overscroll-behavior:contain}
+.ov.on{display:block}
+.box{max-width:980px;margin:4vh auto;background:#0f1d30;border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative}
+.box .hd{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0b1626;position:sticky;top:0;z-index:2}
+.box .hd h3{flex:1;font-size:20px}
+.x{background:var(--card);width:44px;font-size:22px;line-height:1}
+.box .bd{padding:18px 20px 24px}
+.buy{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px}
+.buy img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.buy .qty{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:600px){.buy{grid-template-columns:1fr}}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);z-index:90;background:var(--grn);color:#fff;font-weight:900;padding:12px 20px;border-radius:14px;box-shadow:0 10px 30px #0008;transition:transform .35s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+.toast.bad{background:var(--red)}
+.sv{display:grid;gap:10px}
+.sv .big img{width:100%;border-radius:12px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip button{flex:none;width:120px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;scroll-snap-align:start;min-height:0;background:none;position:relative}
+.strip button.on{border-color:var(--gold)}
+.strip button.seen::after{content:"✓";position:absolute;right:4px;top:2px;background:var(--grn);color:#fff;font-size:11px;border-radius:99px;width:18px;height:18px;display:grid;place-items:center}
+.strip img{width:100%}
+.svnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="box"><div class="hd"><h3 id="ovT"></h3><button class="x" id="ovX" aria-label="Close">×</button></div><div class="bd" id="ovB"></div></div></div>
+
+<style>
+#game{z-index:50;background:#000}
+#game .box{max-width:1200px;margin:2vh auto;background:#0f1d30}
+.hudg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#0b1626;border-bottom:1px solid var(--line);font-weight:700;font-size:13.5px}
+.hudg>span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.hudg .sm{min-height:38px;padding:6px 12px;font-size:14px}
+.scene{position:relative;height:clamp(290px,50vh,460px);background:#1a2a3a center/cover;overflow:hidden}
+.scene::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,#0006);pointer-events:none}
+.scene .who{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;z-index:2}
+.scene .who.l{left:4%}.scene .who.r{right:5%}
+.scene .who img{height:clamp(220px,43vh,390px);filter:drop-shadow(0 12px 18px #0009)}
+.scene .who svg{height:clamp(220px,43vh,390px);width:auto;filter:drop-shadow(0 12px 18px #0007)}
+.scene .nm{position:absolute;bottom:10px;background:#0d1828dd;border:1px solid var(--line);color:#fff;font:700 13px Lato;border-radius:99px;padding:3px 12px;white-space:nowrap}
+.bub{position:absolute;top:14px;z-index:3;max-width:min(42%,380px);background:#fff;color:#1e2e3e;border:2px solid #2a4262;border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.4;box-shadow:0 8px 20px #0006}
+.bub.l{left:3%}.bub.r{right:3%}
+.bub i{display:block;font-style:normal;font:700 12px Lato;color:#b23a2b;margin-bottom:2px}
+.bub::after{content:"";position:absolute;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #2a4262;border-bottom:2px solid #2a4262;transform:rotate(45deg)}
+.bub.l::after{left:34px}.bub.r::after{right:34px}
+.amb{position:absolute;bottom:8%;left:-40%;height:28%;z-index:5;animation:drive 1.6s ease-in forwards}
+@keyframes drive{to{left:110%}}
+.place{position:absolute;left:12px;bottom:12px;z-index:4;font:900 12px Lato;letter-spacing:.08em;background:var(--gold);color:#2a1a00;border-radius:8px;padding:4px 10px}
+.dead{filter:grayscale(1) brightness(.85)}
+.gp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;padding:14px}
+.left{display:grid;gap:12px;align-content:start}
+.file{background:#fff;color:#1e2e3e;border-radius:16px;overflow:hidden}
+.file .fh{background:#16324f;color:#fff;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;font-weight:900;flex-wrap:wrap}
+.file .fb{padding:10px 14px;font-size:15px}
+.file dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;align-items:center}
+.file dt{font-weight:900;font-size:13px;color:#5a6b7c}
+.file dd{margin:0}
+.file ul{margin:0;padding-left:18px}
+.chk{background:#e8f0fb;color:#16324f;border:2px dashed #7aa6dc;border-radius:10px;padding:4px 10px;font:900 13px Lato;min-height:34px}
+.flag{background:#ffe9e6;color:#9a2a20;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;margin-top:8px}
+.hpw{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hp{flex:1;height:12px;background:#e3e8ee;border-radius:99px;overflow:hidden}
+.hp i{display:block;height:100%;background:#e0574a;transition:width .3s}
+.hp i.ok{background:#4fb07a}
+.hpw b{font:900 16px Lato;min-width:44px;text-align:right}
+.list{background:#122640;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.list h4{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.list h4 img{height:28px}
+.list ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.list li{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--mut)}
+.list li i{width:22px;height:22px;border-radius:6px;border:2px solid #4a6a8e;flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;transition:background .25s,border-color .25s}
+.list li.y{color:var(--ink)}
+.list li.y i{background:var(--grn);border-color:var(--grn)}
+.list li.y i::before{content:"✓"}
+.list li.now{color:var(--gold);font-weight:700}
+.act{background:#122640;border:1px solid var(--line);border-radius:16px;padding:14px}
+.act h4{font-size:20px;margin-bottom:4px}
+.act .hint{color:var(--mut);font-size:14px;margin:0 0 8px}
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:340px;overflow:auto;padding:2px}
+.md{background:#fff;color:#1e2e3e;border:3px solid transparent;border-radius:12px;padding:5px;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 12.5px/1.15 Lato;text-align:center;position:relative}
+.md img{width:100%;height:60px;object-fit:cover;border-radius:8px}
+.md em{position:absolute;top:4px;right:4px;background:#16324f;color:#fff;font:900 11px Lato;font-style:normal;border-radius:99px;padding:1px 7px}
+.md.out{opacity:.55}.md.out em{background:#e0574a}
+.md.sel,.op.sel{border-color:var(--gold);box-shadow:0 0 0 3px #f6c44566}
+.md.ref{background:#ffe9e6}.md.no{background:#eef2f6}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.op{text-align:left;background:#1d3554;border:3px solid transparent;padding:10px 12px;font-weight:700;color:#fff}
+.lbl{background:#fff;color:#1e2e3e;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0}
+.lbl b{color:#2f7de1}
+.gnav{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0 16px 18px}
+.cat{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.cat img{width:60px;height:60px;object-fit:contain;flex:none}
+.cat b{display:block;font-size:17px}
+.cat span{font-size:13.5px;color:var(--mut);font-weight:400}
+.cat:hover{border-color:var(--gold)}
+.wr{margin:0 16px 16px;background:#2a1218;border:2px solid #7a2a32;border-radius:16px;padding:12px 14px}
+.wr h4{color:#ffb0a6;margin-bottom:8px}
+.wq{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #5a2a32;flex-wrap:wrap}
+.wq svg{width:46px;height:auto;flex:none}
+.wq div{flex:1;min-width:180px;font-size:14px}
+.wq .hp{max-width:220px}
+.res,.gm{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#000b;padding:14px;overflow:auto}
+.rc{width:min(740px,100%);background:#0f1d30;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.rc .top{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;padding:16px 18px 6px}
+.rc .top svg{width:140px;height:auto}
+.rc h3{font-size:clamp(26px,4vw,38px)}
+.rc.good{border-color:var(--grn)}.rc.good h3{color:#7fe0a8}
+.rc.bad{border-color:var(--red)}.rc.bad h3{color:#ff8a7a}
+.rc.mid h3{color:var(--gold)}
+.rc .bd2{padding:0 18px 18px;font-size:15.5px}
+.rc .pts{font:900 20px Lato;color:var(--gold)}
+.fact{background:#fff;color:#1e2e3e;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+.fact b{color:#2f7de1}
+.line{display:flex;gap:8px;margin:6px 0;font-size:14.5px}
+.line b{flex:none;width:100px;color:var(--mut)}
+.flat{height:36px;width:100%}
+.sug{width:min(560px,100%);background:#fff;color:#1e2e3e;border-radius:20px;overflow:hidden;border:3px solid var(--gold)}
+.sug .sh{display:flex;gap:12px;align-items:center;background:#16324f;color:#fff;padding:12px 16px}
+.sug .sh img{height:70px}
+.sug .sb{padding:14px 18px 18px}
+.guide{width:min(640px,100%);background:#0f1d30;border:2px solid var(--gold);border-radius:22px;overflow:hidden;text-align:center}
+.guide .gi{background:#0b1626 url(a/bg-navy.webp) center/cover;height:200px;display:grid;place-items:center}
+.guide .gi img{height:180px;filter:drop-shadow(0 10px 14px #0009)}
+.guide .gb{padding:16px 20px 20px}
+.guide h3{font-size:26px;margin-bottom:6px}
+.guide p{color:#cfdbe8;margin:0 0 12px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0 14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#2a4262}.dots i.on{background:var(--gold)}
+@media(max-width:860px){.gp{grid-template-columns:1fr}.bub{max-width:50%;font-size:13.5px}.scene .who.l{left:-4%}}
+@media(max-width:560px){.bub{max-width:47%;font-size:12.5px;padding:7px 9px}.bub.l{left:2%}.bub.r{right:2%}.place{display:none}.ops{grid-template-columns:1fr}.rc .top{grid-template-columns:90px 1fr}.rc .top svg{width:90px}}
+@media(max-height:520px) and (orientation:landscape){#game .box{margin:0;border-radius:0}.scene{height:62vh}.scene .who img,.scene .who svg{height:56vh}.bub{font-size:12.5px;padding:6px 9px;top:8px}.gp{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.hudg{font-size:12px}.cab{max-height:52vh}.guide .gi{height:120px}.guide .gi img{height:110px}}
+</style>
+<div class="ov" id="game" role="dialog" aria-modal="true" aria-label="Clinic game"><div class="box" id="gbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const svgIco={
+ grape:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#efe6ff"/>${[[18,16],[28,16],[23,24],[13,24],[33,24],[18,32],[28,32],[23,40]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#4a3a7a"/>`).join('')}</svg>`,
+ tea:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e9f4e1"/><path d="M8 18h26v14c0 7-6 12-13 12S8 39 8 32z" fill="#5c8a3a"/><path d="M34 22h4a5 5 0 010 10h-4" stroke="#5c8a3a" stroke-width="3" fill="none"/><path d="M16 6c-2 4 2 6 0 10M24 6c-2 4 2 6 0 10" stroke="#8a9" stroke-width="2" fill="none"/></svg>`,
+ lav:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#f1ebfb"/>${[12,24,36].map(x=>`<path d="M${x} 46V14" stroke="#5a8f3a" stroke-width="2"/>${[6,12,18,24].map(y=>`<ellipse cx="${x}" cy="${y+2}" rx="3.5" ry="3" fill="#8a6ac8"/>`).join('')}`).join('')}</svg>`,
+ syr:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="${c}"/><g transform="rotate(-45 24 24)"><rect x="8" y="18" width="26" height="12" rx="2" fill="#fff" stroke="#888" stroke-width="2"/><rect x="10" y="20" width="14" height="8" fill="#4a6ad0"/><path d="M34 24h10M2 24h6M2 18v12" stroke="#888" stroke-width="3"/></g></svg>`,
+ cap:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#fff3e6"/><g transform="rotate(-40 24 24)"><rect x="6" y="16" width="36" height="16" rx="8" fill="#fff" stroke="#bbb"/><path d="M24 16h-10a8 8 0 000 16h10z" fill="#d07a2f"/></g></svg>`,
+ hosp:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#ffe9e6"/><rect x="8" y="8" width="32" height="32" rx="8" fill="#e0574a"/><path d="M24 15v18M15 24h18" stroke="#fff" stroke-width="6"/></svg>`,
+ stop:c=>`<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#eef2f6"/><circle cx="24" cy="24" r="15" fill="none" stroke="#5a6b7c" stroke-width="5"/><path d="M13 35L35 13" stroke="#5a6b7c" stroke-width="5"/></svg>`
+};
+const R={oral:'Swallow (tablet or capsule)',juice:'Drink (juice, tea or syrup)',eat:'Eat it, raw or cooked',skin:'Apply or rub on the skin',inhale:'Inhale the scent (aromatherapy)',inject:'Injection',nasal:'Nasal spray',surface:'Wipe on surfaces, never on the body'};
+const OD={herb:{f:'side',m:'Too much herbal medicine causes side effects such as nausea, thirst and diarrhoea.'}};
+const M={
+ aloe:{n:'Aloe vera',t:'t',img:'m-aloe',cls:'Herb',uses:'Heals wounds, skin diseases and sunburn. Also a laxative.',how:'The leaf is made into juice, or the gel is rubbed on the body.',r:['skin','juice']},
+ ginseng:{n:'Ginseng',t:'t',img:'m-ginseng',cls:'Herb · root',uses:'Boosts the immune system and helps people recovering from illness. Lowers blood glucose and controls blood pressure.',how:'The root is dried and made into tablets, capsules or powder.',r:['oral']},
+ grapeseed:{n:'Grape seed extract',t:'t',ico:'grape',cls:'Herb',uses:'Treats hardening of the arteries, high blood pressure, high cholesterol and poor circulation.',how:'The seed is extracted to make capsules or tablets.',r:['oral']},
+ ginger:{n:'Ginger',t:'t',img:'m-ginger',cls:'Herb · root',uses:'Treats stomach ache, nausea and diarrhoea. Removes wind, prevents flu and keeps the body warm.',how:'Boiled with water to make a drink, or eaten in food.',r:['juice','eat']},
+ garlic:{n:'Garlic',t:'t',img:'m-garlic',cls:'Herb',uses:'Treats high cholesterol, heart disease and high blood pressure.',how:'The cloves are eaten raw or cooked.',r:['eat']},
+ greentea:{n:'Green tea',t:'t',ico:'tea',cls:'Herb · leaf',uses:'Improves mental alertness, lowers cholesterol, protects skin from sunburn.',how:'The leaf is added to water and drunk.',r:['juice']},
+ peppermint:{n:'Peppermint',t:'t',img:'m-peppermint',cls:'Herb · leaf',uses:'Eases nausea, indigestion and cold symptoms. Treats headache, muscle and nerve pain.',how:'Oil taken in tiny doses in capsules, or rubbed on the skin.',r:['oral','skin']},
+ lavender:{n:'Lavender',t:'t',ico:'lav',cls:'Herb · flower',uses:'An antiseptic. Treats headache, upset stomach and hair loss. Used in aromatherapy.',how:'Oil is diluted and applied to the skin; the scent is inhaled.',r:['skin','inhale']},
+ pegaga:{n:'Pegaga',t:'t',img:'m-pegaga',cls:'Herb · Centella asiatica',uses:'Helps wounds heal, relieves hypertension, keeps skin youthful.',how:'Eaten raw or made into juice.',r:['eat','juice']},
+ tongkat:{n:'Tongkat Ali',t:'t',img:'m-tongkat',cls:'Herb · Eurycoma longifolia',uses:'A traditional tonic for men (increases male libido).',how:'The root is made into tablets or capsules.',r:['oral']},
+ tamarind:{n:'Tamarind',t:'t',img:'m-tamarind',cls:'Herb · fruit',uses:'Reduces malaria fever and coughing. Helps gastric and digestion problems.',how:'Dried and candied, or served as a cold drink.',r:['eat','juice']},
+ lemongrass:{n:'Lemongrass',t:'t',img:'m-lemongrass',cls:'Herb',uses:'Oil repels mosquitoes and is used in aromatherapy. Treats cough, headache and stomach ache.',how:'Made into juice; the oil is used in repellents and aromatherapy.',r:['juice','inhale','skin']},
+ paracetamol:{n:'Paracetamol',t:'m',img:'m-paracetamol',cls:'Simple analgesic',uses:'Mild to moderate pain and fever. Safe for children: does not irritate the stomach.',how:'Tablet, or syrup for children.',r:['oral','juice'],od:{f:'liver',m:'Large amounts of paracetamol harm the liver.'}},
+ aspirin:{n:'Aspirin',t:'m',img:'m-aspirin',cls:'NSAID',uses:'Fever, toothache, arthritic pain and inflammation. Not for children (Reye’s syndrome).',how:'Swallowed after a meal with plenty of water.',r:['oral'],od:{f:'bleed',m:'Too much NSAID irritates the stomach and causes internal bleeding.'}},
+ ibuprofen:{n:'Ibuprofen',t:'m',img:'m-ibuprofen',cls:'NSAID',uses:'Fever, toothache, arthritic pain and inflammation.',how:'Swallowed after a meal with plenty of water.',r:['oral'],od:{f:'bleed',m:'Too much NSAID irritates the stomach and causes internal bleeding.'}},
+ codeine:{n:'Codeine',t:'m',img:'m-codeine',cls:'Weak opioid',uses:'Moderate to severe pain. Also a cough suppressant. Can cause addiction over a long period.',how:'Tablet or cough syrup.',r:['oral','juice'],od:{f:'dead',m:'An opioid overdose slows breathing, causing coma or death.'}},
+ morphine:{n:'Morphine',t:'m',ico:'syr',c:'#e7ecff',cls:'Strong opioid',uses:'Moderate to severe pain, under a doctor’s control. Can cause addiction.',how:'Injection, or by mouth in hospital.',r:['inject','oral'],od:{f:'dead',m:'An opioid overdose slows breathing, causing coma or death.'}},
+ penicillin:{n:'Penicillin',t:'m',img:'m-penicillin',cls:'Antibiotic',uses:'Pneumonia, gonorrhoea, syphilis, meningitis, middle ear infections. May cause allergy.',how:'Capsules or injection. Finish the whole course.',r:['oral','inject'],course:1,od:{f:'side',m:'Too large a dose causes vomiting, nausea, diarrhoea and bloating.'}},
+ streptomycin:{n:'Streptomycin',t:'m',ico:'cap',cls:'Antibiotic',uses:'Tuberculosis (TB) and whooping cough.',how:'Injection or capsules. Finish the whole course.',r:['inject','oral'],course:1,od:{f:'side',m:'Too large a dose causes vomiting, nausea and diarrhoea.'}},
+ iodine:{n:'Iodine',t:'m',img:'m-iodine',cls:'Antiseptic',uses:'Applied on the skin. Slows the growth of bacteria on a wound.',how:'Only on the affected area. Never swallowed.',r:['skin'],od:{f:'side',m:'Too much antiseptic dries out the skin and kills skin cells.'}},
+ h2o2:{n:'Hydrogen peroxide',t:'m',img:'m-h2o2',cls:'Antiseptic',uses:'Cleans wounds on the skin. Slows the growth of bacteria.',how:'Only on the affected area. Never swallowed.',r:['skin'],od:{f:'side',m:'Too much antiseptic dries out the skin and kills skin cells.'}},
+ bleach:{n:'Sodium hypochlorite (bleach)',t:'m',img:'m-bleach',cls:'Disinfectant',uses:'Cleans floors, tables and toilets. Stronger than antiseptic; kills bacteria, fungi and viruses.',how:'Wiped on non-living surfaces. Avoid contact with skin.',r:['surface'],od:{f:'side',m:'Undiluted disinfectant gives off harsh fumes that sting the eyes and throat.'}},
+ cetirizine:{n:'Cetirizine',t:'m',img:'m-cetirizine',cls:'Antihistamine',uses:'Counters histamine: stops sneezing and itchy, watery eyes.',how:'Tablet. May cause drowsiness.',r:['oral'],od:{f:'side',m:'Too much antihistamine causes heavy drowsiness, dizziness and blurry vision.'}},
+ oxymetazoline:{n:'Oxymetazoline',t:'m',img:'m-oxymetazoline',cls:'Decongestant',uses:'Clears a stuffy nose and sinus congestion by shrinking blood vessels in the nose.',how:'Nasal spray.',r:['nasal'],od:{f:'side',m:'Too much decongestant makes the stuffiness come back worse and can raise blood pressure.'}},
+ epinephrine:{n:'Epinephrine',t:'m',img:'m-epinephrine',cls:'Emergency allergy drug',uses:'Reverses anaphylaxis: difficulty breathing, throat swelling, weak pulse.',how:'Injection (auto-injector).',r:['inject'],od:{f:'side',m:'Too much epinephrine makes the heart race dangerously.'}},
+ haloperidol:{n:'Haloperidol',t:'m',img:'m-haloperidol',cls:'Antipsychotic',uses:'Reduces symptoms of schizophrenia and bipolar disorder. Does not cure them.',how:'Tablets at the prescribed dose.',r:['oral'],course:1,od:{f:'sleep',m:'Too much causes heavy sedation and movement disorders.'}},
+ refer:{n:'Refer to hospital',t:'x',ico:'hosp',cls:'Send to Herman Loi',uses:'Herbs are not enough. Send the patient to the modern hospital.',how:'',r:[]},
+ none:{n:'Give no medicine',t:'x',ico:'stop',cls:'Decision',uses:'No medicine is needed, or the patient must stop what they take.',how:'',r:[]}
+};
+const MK=Object.keys(M).filter(k=>M[k].t!=='x');
+
+/* ================= CONDITIONS ================= */
+const HERB_NO='This herb does not treat this problem, so nothing changed. Read the patient’s symptoms again.';
+const C={
+ sunburn:{need:'t',cat:['trad','body'],sym:['Red, hot, stinging skin','No blisters, no fever'],ok:{aloe:1,greentea:.6},why:{greentea:'Green tea protects skin from sunburn but works better as prevention. Aloe vera on the skin treats the burn directly.'},learn:'Aloe vera heals wounds, skin diseases and sunburn. The leaf gel is rubbed on the body or made into juice.'},
+ constip:{need:'t',cat:['trad','body'],sym:['Hard to pass stools','Bloated','No pain or fever'],ok:{aloe:1},learn:'Aloe vera is also used as a laxative. Its leaf is made into juice and taken orally.'},
+ skinrash:{need:'t',cat:['trad','body'],sym:['Dry, cracked, itchy skin','No infection or pus'],ok:{aloe:1,pegaga:.6},why:{pegaga:'Pegaga helps healing, but aloe vera is the textbook herb for skin diseases.'},learn:'Aloe vera treats skin diseases. The gel from its leaf is rubbed on the body.'},
+ weak:{need:'t',cat:['trad','mind'],sym:['Tired and weak','Falls sick easily','Main illness already treated'],ok:{ginseng:1},learn:'Ginseng boosts the immune system and improves the health of people recovering from illness. The dried root is made into tablets, capsules or powder.'},
+ chol:{need:'t',cat:['trad','body'],sym:['High cholesterol in blood test','Blood pressure a bit high','No chest pain'],ok:{garlic:1,grapeseed:1,greentea:.6},why:{greentea:'Green tea lowers cholesterol but does not treat high blood pressure.'},learn:'Garlic treats high cholesterol, heart disease and high blood pressure. Grape seed extract also treats high cholesterol and high blood pressure.'},
+ circ:{need:'t',cat:['trad','body'],sym:['Cold hands and feet','Clinic said: poor blood circulation'],ok:{grapeseed:1,garlic:.6},why:{garlic:'Garlic helps the heart and blood pressure, but grape seed extract is the herb for poor circulation.'},learn:'Grape seed extract treats arteriosclerosis (hardening of the arteries) and poor blood circulation. It is made into capsules or tablets.'},
+ stomach:{need:'t',cat:['trad','body'],sym:['Stomach ache','Nausea','Full of wind'],ok:{ginger:1,peppermint:.9},why:{peppermint:'Peppermint also treats nausea and indigestion. Ginger fits best as it also removes wind.'},learn:'Ginger treats stomach ache, nausea and diarrhoea and removes wind in the body. It is boiled with water to make a drink.'},
+ diarr:{need:'t',cat:['trad','body'],sym:['Mild diarrhoea','Stomach cramps','Still drinking water well'],ok:{ginger:1},learn:'Ginger treats stomach ache, nausea and diarrhoea. It is boiled with water to make a drink.'},
+ cold:{need:'t',cat:['trad','body'],sym:['Feels cold','Not sick yet','Wants to prevent flu'],ok:{ginger:1},learn:'Ginger prevents flu and keeps the body warm. It is boiled with water to make a drink.'},
+ indigest:{need:'t',cat:['trad','body'],sym:['Indigestion after a big meal','Bloated, uncomfortable'],ok:{peppermint:1,ginger:.8,tamarind:.7},why:{ginger:'Ginger helps too, but peppermint is the textbook herb for indigestion.',tamarind:'Tamarind helps digestion, but peppermint is the better fit for indigestion.'},learn:'Peppermint eases nausea and indigestion. Its oil is taken in very small doses in capsules, or rubbed on the skin.'},
+ stress:{need:'t',cat:['trad','pain'],sym:['Tension headache','Stress','Likes calming scents'],ok:{lavender:1,peppermint:.8,lemongrass:.7},why:{peppermint:'Peppermint oil treats headache too, but lavender also helps her relax through aromatherapy.',lemongrass:'Lemongrass treats headache, but lavender is the best herb for stress and well-being.'},learn:'Lavender treats headache and is used in aromatherapy to promote health and well-being. The oil is diluted and applied to the skin, and the scent is inhaled.'},
+ muscle:{need:'t',cat:['trad','pain'],sym:['Aching muscles after exercise','No injury or swelling'],ok:{peppermint:1},learn:'Peppermint treats headache, muscle and nerve pain. Its essential oil can be applied to the skin.'},
+ hair:{need:'t',cat:['trad','body'],sym:['Hair falling out','Scalp otherwise healthy'],ok:{lavender:1},learn:'Lavender treats hair loss. Its essential oil is diluted and applied to the skin.'},
+ woundhtn:{need:'t',cat:['trad','body'],sym:['Small wound healing slowly','Blood pressure a bit high'],ok:{pegaga:1,aloe:.6,garlic:.5},why:{aloe:'Aloe vera heals wounds but does not help blood pressure. Pegaga treats both.',garlic:'Garlic helps blood pressure but not wound healing.'},learn:'Pegaga (Centella asiatica) helps wounds heal and relieves hypertension. It is eaten raw or made into juice.'},
+ youth:{need:'t',cat:['trad','body'],sym:['Wants to stay youthful','Blood pressure slightly high'],ok:{pegaga:1,greentea:.5},why:{greentea:'Green tea protects the skin, but pegaga keeps skin youthful and relieves hypertension.'},learn:'Pegaga helps maintain youthfulness and relieves hypertension. It is eaten raw or made into juice.'},
+ coughgas:{need:'t',cat:['trad','body'],sym:['Cough','Gastric (digestion) problem','No fever'],ok:{tamarind:1,lemongrass:.8},why:{lemongrass:'Lemongrass juice treats cough and stomach ache too. Tamarind is the textbook herb for gastric.'},learn:'Tamarind reduces coughing and is used for gastric and digestion problems. It is dried and candied, or served as a cold drink.'},
+ mozzie:{need:'t',cat:['trad','body'],sym:['Going camping','Wants to keep mosquitoes away'],ok:{lemongrass:1,lavender:.4},why:{lavender:'Lavender smells nice, but lemongrass oil is the one used in mosquito repellent.'},learn:'Lemongrass oil is used in mosquito repellent, candles and aromatherapy.'},
+ alert:{need:'t',cat:['trad','mind'],sym:['Sleepy while studying','Otherwise healthy'],ok:{greentea:1,ginseng:.5},why:{ginseng:'Ginseng supports health, but green tea is the herb that improves mental alertness.'},learn:'Green tea improves mental alertness. The leaf is added to water and drunk as a beverage.'},
+ tonic:{need:'t',cat:['trad','body'],sym:['Healthy adult man','Wants a traditional men’s tonic'],ok:{tongkat:1,ginseng:.5},why:{ginseng:'Ginseng is a general health booster. Tongkat Ali is the traditional tonic for men.'},learn:'Tongkat Ali (Eurycoma longifolia) is a traditional tonic for men. The root is made into tablets or capsules.'},
+ herbover:{need:'t',cat:['trad','mind'],sym:['Nausea','Very thirsty','Diarrhoea'],ok:{none:1},bad:{_all:{f:'side',m:'These are side effects of too much herbal medicine. Adding another herb made them worse.'}},why:{refer:'A check-up is not wrong, but the first step is simply to stop the herbs causing the side effects.'},okRefer:.5,learn:'Traditional medicines can cause side effects such as nausea, thirst and diarrhoea. Some herbs are highly toxic, so more research is needed on their safety.'},
+ kidfever:{need:'m',cat:['pain'],place:'clinic',sym:['Fever 38.5°C','Headache','Young child'],herb:{f:'worse',m:'The fever did not come down. Herbs work slowly, and a feverish child needs proper medicine.'},ok:{paracetamol:1,ibuprofen:.6},why:{ibuprofen:'Ibuprofen lowers fever, but paracetamol is gentlest for a child because it does not irritate the stomach.'},bad:{aspirin:{f:'worse',m:'Children should not take aspirin. It can cause a serious condition called Reye’s syndrome. The child was admitted to hospital.'},codeine:{f:'sleep',m:'Codeine is an opioid for moderate to severe pain, far too strong for a child’s fever. The child became very drowsy.'},morphine:{f:'dead',m:'Morphine is a strong opioid. Given to a child with a simple fever, it stopped the child’s breathing.'}},learn:'Paracetamol relieves mild to moderate pain and fever and can be given to children, as it does not irritate the stomach. Children must not take aspirin (Reye’s syndrome).'},
+ tooth:{need:'m',cat:['pain'],place:'pharm',sym:['Toothache','Swollen, red gum (inflammation)','No stomach problems'],herb:{f:'none',m:'The swelling and pain stayed. This needs a medicine that reduces inflammation.'},ok:{ibuprofen:1,aspirin:1,paracetamol:.6},why:{paracetamol:'Paracetamol eases pain but does not reduce swelling. An NSAID does both.'},bad:{morphine:{f:'sleep',m:'Morphine for a toothache is far too strong and risks addiction.'},codeine:{f:'sleep',m:'Codeine is not needed for a toothache and can lead to dependence.'}},learn:'NSAIDs such as ibuprofen and aspirin relieve toothache and reduce inflammation. Take them after a meal with plenty of water to avoid stomach bleeding.'},
+ ulcer:{need:'m',cat:['pain'],place:'pharm',sym:['Joint or back pain','History: stomach ulcer'],herb:{f:'none',m:'The pain did not ease. Herbs work slowly and this pain needs a painkiller.'},ok:{paracetamol:1},bad:{aspirin:{f:'bleed',m:'NSAIDs can cause stomach bleeding and ulcers. With an ulcer history, aspirin made the stomach bleed.'},ibuprofen:{f:'bleed',m:'NSAIDs can cause stomach bleeding and ulcers. With an ulcer history, ibuprofen made the stomach bleed.'},codeine:{f:'sleep',m:'Codeine for long-lasting pain can lead to dependence and addiction.'},morphine:{f:'sleep',m:'A strong opioid for everyday pain risks addiction.'}},learn:'Paracetamol does not irritate the stomach or cause internal bleeding, so it is the safe choice for someone with a stomach ulcer. NSAIDs can cause stomach bleeding.'},
+ surgery:{need:'m',cat:['pain'],place:'hosp',sym:['Severe pain, 9 out of 10','Just had an operation'],herb:{f:'worse',m:'Herbs cannot touch pain this severe. The patient was in agony.'},ok:{morphine:1,codeine:.6},why:{codeine:'Codeine is a weak opioid. Severe pain after surgery needs a strong opioid like morphine.'},learn:'Strong opioids such as morphine relieve severe pain. They may cause drowsiness, constipation and nausea, and can lead to addiction over a long period.'},
+ fracture:{need:'m',cat:['pain'],place:'hosp',sym:['Broken arm (X-ray confirmed)','Moderate to severe pain'],herb:{f:'worse',m:'A broken bone needs a hospital. The pain got worse while waiting.'},ok:{codeine:1,morphine:.8,paracetamol:.5},why:{morphine:'Morphine works, but codeine is enough for moderate to severe pain and is less addictive.',paracetamol:'Paracetamol is only for mild to moderate pain. It barely helped.'},learn:'Weak opioids such as codeine and tramadol treat moderate to severe pain. They can cause dependence if taken for a long time.'},
+ period:{need:'m',cat:['pain'],place:'pharm',sym:['Period pain','Cramps','Otherwise healthy'],herb:{f:'none',m:'The cramps continued. A simple painkiller would help more.'},ok:{paracetamol:1,ibuprofen:1,aspirin:.7},why:{aspirin:'Aspirin works for adults, but paracetamol or ibuprofen are the usual choices for a teenager.'},bad:{codeine:{f:'sleep',m:'Codeine is far too strong for period pain and can lead to dependence.'}},learn:'Simple analgesics such as paracetamol relieve mild to moderate pain, including period pain.'},
+ ear:{need:'m',cat:['germ'],place:'clinic',sym:['Ear pain','Fluid from the ear','Test: bacterial infection'],herb:{f:'worse',m:'Herbs cannot kill these bacteria. The infection spread and the ear got worse.'},ok:{penicillin:1},why:{streptomycin:'Streptomycin is an antibiotic for TB and whooping cough. Penicillin is the one for middle ear infections.'},learn:'Penicillin treats middle ear infections, pneumonia, meningitis, gonorrhoea and syphilis. Antibiotics must be finished to kill all the bacteria.'},
+ pneu:{need:'m',cat:['germ'],place:'lab',sym:['High fever for 5 days','Chest pain','Short of breath','Green phlegm'],herb:{f:'dead',m:'Herbs work slowly and do not stop a serious infection. The pneumonia spread to both lungs and the patient died.'},ok:{penicillin:1},why:{streptomycin:'Streptomycin is for TB and whooping cough. Penicillin treats pneumonia.'},learn:'Penicillin treats pneumonia. Traditional medicine, if not chosen properly, can make a disease worse or even result in death.'},
+ tb:{need:'m',cat:['germ'],place:'lab',sym:['Cough for weeks','Weight loss','Test: tuberculosis (TB)'],herb:{f:'worse',m:'TB bacteria are not killed by herbs. The patient got worse and could spread TB to others.'},ok:{streptomycin:1},why:{penicillin:'Penicillin is not the antibiotic for TB. Streptomycin is.'},learn:'Streptomycin treats tuberculosis and whooping cough. Antibiotics must be finished to kill all the bacteria.'},
+ whoop:{need:'m',cat:['germ'],place:'clinic',sym:['Violent coughing fits','“Whoop” sound when breathing in','Test: whooping cough'],herb:{f:'worse',m:'Whooping cough is a bacterial infection. Herbs did not help and the coughing fits got worse.'},ok:{streptomycin:1},why:{penicillin:'Penicillin is not listed for whooping cough. Streptomycin treats it.'},bad:{codeine:{f:'worse',m:'Cough syrup only hides the cough. The bacteria kept multiplying.'}},learn:'Streptomycin treats tuberculosis (TB) and whooping cough.'},
+ mening:{need:'m',cat:['germ'],place:'hosp',sym:['High fever','Severe headache','Stiff neck','Light hurts the eyes'],herb:{f:'dead',m:'Meningitis is an emergency. Waiting for herbs to work cost hours, and the patient died.'},ok:{penicillin:1},bad:{paracetamol:{f:'dead',m:'Paracetamol only hid the fever. The bacteria kept spreading and the patient died.'}},learn:'Penicillin treats meningitis. Signs of a serious infection need hospital care fast.'},
+ flu:{need:'m',cat:['germ','pain'],place:'pharm',sym:['Runny nose','Fever','Body aches','Caused by a virus'],herb:{f:'none',m:'The herb did nothing for the fever. A simple painkiller would ease it while the body fights the virus.'},ok:{paracetamol:1,none:.6},why:{none:'Right to refuse antibiotics. Paracetamol would also ease the fever and aches.'},bad:{penicillin:{f:'resist',m:'Antibiotics have no effect on viruses. Using them when they are not needed helps bacteria become resistant.'},streptomycin:{f:'resist',m:'Antibiotics have no effect on viruses. Using them when they are not needed helps bacteria become resistant.'}},learn:'Antibiotics kill or slow down bacteria only. They have no effect on viruses such as flu.'},
+ scrape:{need:'m',cat:['germ'],place:'clinic',sym:['Shallow scrape with dirt','Not bleeding much'],herb:{f:'worse',m:'A dirty wound must be cleaned with an antiseptic first. It became infected.'},ok:{iodine:1,h2o2:1},bad:{bleach:{f:'burn',m:'Disinfectants are concentrated and made for surfaces, not skin. It burned the wound.'}},learn:'Antiseptics such as iodine and hydrogen peroxide are applied externally to slow the growth of bacteria. Never swallow them.'},
+ floor:{need:'m',start:'m',cat:['germ'],place:'hosp',sym:['Vomit or germs on surfaces','Must kill all pathogens'],ok:{bleach:1},why:{iodine:'Antiseptics are weaker and meant for skin. A disinfectant kills all pathogens on surfaces.',h2o2:'Antiseptics are weaker and meant for skin. A disinfectant kills all pathogens on surfaces.'},learn:'Disinfectants such as sodium hypochlorite, alcohol and formaldehyde clean floors, tables and toilets. They are stronger than antiseptics and kill bacteria, fungi and viruses.'},
+ dust:{need:'m',cat:['allergy'],place:'allergy',sym:['Sneezing','Itchy, watery eyes','Starts around dust'],herb:{f:'none',m:'The sneezing continued. Allergies need an antihistamine.'},ok:{cetirizine:1,oxymetazoline:.5},why:{oxymetazoline:'A decongestant only clears a blocked nose. An antihistamine stops the sneezing and itchy eyes.'},learn:'Antihistamines (chlorpheniramine, cetirizine, loratadine) counter the effects of histamine. They may cause drowsiness. There is no cure for allergies.'},
+ stuffy:{need:'m',cat:['allergy'],place:'allergy',sym:['Blocked, stuffy nose','Sinus congestion','No fever'],herb:{f:'none',m:'The nose stayed blocked.'},ok:{oxymetazoline:1,cetirizine:.6},why:{cetirizine:'An antihistamine helps sneezing, but a decongestant clears the blocked nose itself.'},learn:'Decongestants such as oxymetazoline and phenylephrine clear a stuffy nose by shrinking the blood vessels in the nose.'},
+ anaph:{need:'m',cat:['allergy'],place:'allergy',timer:1,sym:['Throat swelling','Difficulty breathing','Weak pulse'],herb:{f:'dead',m:'Anaphylaxis kills within minutes. There was no time for herbs; the airway closed.'},ok:{epinephrine:1},bad:{_all:{f:'dead',m:'Only epinephrine reverses anaphylaxis. Without it the airway closed.'},cetirizine:{f:'dead',m:'Antihistamine tablets are far too slow for anaphylaxis. The airway closed.'}},learn:'Epinephrine treats anaphylaxis, a life-threatening allergic reaction with difficulty breathing, throat swelling and a weak pulse.'},
+ schizo:{need:'m',cat:['mind'],place:'clinic',sym:['Hears voices nobody else hears','False ideas (delusions)','Diagnosed by a psychiatrist'],herb:{f:'worse',m:'Herbs do not treat schizophrenia. The hallucinations got worse.'},ok:{haloperidol:1},learn:'Antipsychotic drugs (clozapine, chlorpromazine, haloperidol) reduce the symptoms of schizophrenia and bipolar disorder. They do not cure mental illness.'},
+ bipolar:{need:'m',cat:['mind'],place:'clinic',sym:['Extreme lows (depression)','Extreme highs (mania)','Diagnosed by a psychiatrist'],herb:{f:'worse',m:'Herbs do not treat bipolar disorder. The mood swings continued.'},ok:{haloperidol:1},learn:'Bipolar disorder swings between extreme depression and mania. Antipsychotics reduce the symptoms; side effects include drowsiness and weight gain.'},
+ abuse:{need:'m',start:'m',cat:['mind'],place:'pharm',sym:['No cough, no symptoms','Wants a lot of cough syrup'],ok:{none:1},bad:{_all:{f:'sleep',m:'He has no symptoms. Giving medicine supports drug abuse.'},codeine:{f:'sleep',m:'Taking cough syrup without a cough just to get high is serious drug abuse and leads to addiction.'}},learn:'Taking any medicine purposely in high doses without a prescription is drug abuse. Teenagers buying cough syrup to get high is a serious example.'}
+};
+
+/* ================= 59 PATIENT STORIES ================= */
+// [condition, name, age, f/m, hijab, job, background, what they say, extra]
+const P=[
+ ['sunburn','Puan Rosnah',45,'f',1,'Padi farmer','Works in the padi fields of Kedah from morning to evening.','I worked in the sun all day. My arms are red and stinging!'],
+ ['sunburn','Jun Wei',17,'m',0,'Form 5 student','Spent Sunday at Port Dickson with friends and forgot sunscreen.','My shoulders are burning. It hurts to wear my school shirt!'],
+ ['constip','Encik Bakar',60,'m',0,'Retired postman','Has eaten very little fibre since he retired.','I have not been able to go to the toilet properly for four days.'],
+ ['skinrash','Kak Lina',33,'f',1,'Hairdresser','Her hands are in water and shampoo all day.','The skin on my hands is dry, cracked and so itchy.'],
+ ['weak','Encik Lim',68,'m',0,'Retired teacher','Had a bad flu last month; the clinic treatment is finished.','I am still weak and I keep falling sick again.'],
+ ['weak','Madam Devi',58,'f',0,'Tailor','Discharged from hospital after dengue; her doctor says she has recovered.','The dengue is gone, but I feel so tired all the time.'],
+ ['chol','Pak Hassan',55,'m',0,'Taxi driver','Sits in his taxi all day and eats at roadside stalls.','My check-up says my cholesterol and blood pressure are high.'],
+ ['chol','Mr. Tan',49,'m',0,'Hawker','Fries char kuey teow every night at the pasar malam.','The clinic said my cholesterol is high. I want something natural.'],
+ ['circ','Auntie Mei Ling',63,'f',0,'Retired clerk','Feels cold even on hot afternoons.','My hands and feet are always cold. They said my circulation is poor.'],
+ ['stomach','Aiman',16,'m',0,'Student','Ate extra-spicy nasi lemak at the school canteen.','My stomach hurts, I feel like vomiting and I’m full of wind.'],
+ ['stomach','Puan Zainab',41,'f',1,'Caterer','Tastes the food she cooks all day for a wedding.','I have a stomach ache, I feel sick and I keep burping.'],
+ ['diarr','Kumar',22,'m',0,'Delivery rider','Ate at a new roadside stall yesterday.','I have stomach cramps and mild diarrhoea since this morning.'],
+ ['cold','Nenek Som',75,'f',1,'Grandmother','It has rained every day of the monsoon season.','I feel cold all the time and I don’t want to catch flu.'],
+ ['indigest','Mr. Wong',52,'m',0,'Businessman','Ate a ten-course wedding dinner last night.','Too much food! I have indigestion and feel so bloated.'],
+ ['stress','Cik Mei',30,'f',0,'Accountant','Works late during tax season.','I get a headache every evening and cannot relax. I love calming scents.'],
+ ['stress','Cikgu Faridah',38,'f',1,'Teacher','Marks exam papers past midnight.','Tension headaches every night from marking. Something soothing, please.'],
+ ['muscle','Ah Seng',44,'m',0,'Badminton coach','Ran six hours of training today.','My shoulder and arm muscles ache after training.'],
+ ['hair','Encik Azman',36,'m',0,'IT officer','Very busy at work this year.','My hair keeps falling out. I find it all over my pillow.'],
+ ['woundhtn','Nenek Siti',72,'f',1,'Grandmother','Cut her leg in the garden two weeks ago.','This small cut is taking so long to heal, and my blood pressure is a bit high.'],
+ ['youth','Datin Rina',50,'f',0,'Boutique owner','Meets customers all day and cares about her looks.','I want to stay looking young, and my blood pressure is slightly high.'],
+ ['coughgas','Danial',12,'m',0,'Student','His mother says he often has gastric.','I keep coughing and my stomach feels bad.'],
+ ['coughgas','Auntie Rose',57,'f',0,'Kuih seller','Wakes at 4 a.m. to make kuih.','I have a cough and my digestion is not good.'],
+ ['mozzie','Hafiz',15,'m',0,'Scout','His troop is going to a jungle camp in Taman Negara.','How can we keep mosquitoes away the natural way?'],
+ ['alert','Sarah',17,'f',1,'SPM candidate','SPM starts next month.','I keep falling asleep while studying. I need to stay alert.'],
+ ['tonic','Pak Rahman',52,'m',0,'Fisherman','His late father always took a traditional tonic.','I’d like a traditional tonic for men, like my father took.'],
+ ['herbover','Kak Ani',38,'f',1,'Shopkeeper','Drinks a big jug of herbal juice every day “to stay healthy”.','Now I feel nauseous, very thirsty and I have diarrhoea.'],
+ ['herbover','Uncle Chong',66,'m',0,'Retired mechanic','Has been drinking a strong herbal brew five times a day.','My stomach is upset, I’m always thirsty and I have diarrhoea.'],
+ ['kidfever','Sofia',7,'f',0,'Year 1 pupil','Her mother brought her in this morning.','My head hurts and I feel so hot.'],
+ ['kidfever','Arjun',5,'m',0,'Kindergarten kid','His father was about to give him an adult’s aspirin at home.','I feel hot and my head hurts.'],
+ ['tooth','Encik Farid',40,'m',0,'Engineer','Has had a sore tooth since the weekend.','My tooth aches and the gum is swollen and red.'],
+ ['tooth','Cik Aishah',27,'f',1,'Nurse','On night shifts this week.','My tooth is throbbing and my gum is swollen.'],
+ ['ulcer','Puan Lee',60,'f',0,'Retired nurse','Had a stomach ulcer last year.','My knees are painful from arthritis.'],
+ ['ulcer','Pak Karim',67,'m',0,'Retired soldier','Was treated for a stomach ulcer two years ago.','My lower back hurts every morning.'],
+ ['surgery','Mr. Kumar',35,'m',0,'Surgery patient','Just had his appendix removed.','The operation is over but the pain is terrible: 9 out of 10!'],
+ ['fracture','Ezra',19,'m',0,'Rugby player','Fell badly during a match. The X-ray shows a broken arm.','My arm really hurts. I can’t move it.'],
+ ['period','Jia Hui',16,'f',0,'Student','Has a test this afternoon.','I have bad period cramps today.'],
+ ['ear','Hana',10,'f',1,'Student','Swims every weekend.','My ear hurts so much and fluid is coming out.'],
+ ['ear','Leo',6,'m',0,'Kindergarten kid','Had a cold last week.','My ear is very painful!'],
+ ['pneu','Encik Raju',50,'m',0,'Contractor','Tried herbal tea for five days with no change.','My chest hurts and I can’t breathe properly. Can I have herbs?'],
+ ['pneu','Madam Goh',71,'f',0,'Retired','Her cough became much worse this week.','I have a high fever and chest pain, and I cough green phlegm.'],
+ ['tb','Encik Ahmad',28,'m',0,'Factory worker','Carries an Allergy Alert Card for penicillin.','I’ve coughed for weeks and lost weight. The test says TB.',{allergy:'Penicillin (carries an Allergy Alert Card)'}],
+ ['tb','Siva',34,'m',0,'Construction worker','Shares a crowded hostel with co-workers.','I keep coughing and I lost 5 kg. The lab says TB.'],
+ ['whoop','Amir',8,'m',0,'Student','Several classmates are coughing too.','(cough cough... whoop!) I can’t stop coughing.'],
+ ['mening','Nurul Iman',18,'f',1,'College student','Lives in a busy college hostel.','My head is pounding, my neck is stiff and light hurts my eyes.'],
+ ['flu','Jason',19,'m',0,'University student','Has a presentation in two days.','I have flu. Just give me antibiotics so it goes away fast!'],
+ ['flu','Puan Salmah',44,'f',1,'Clerk','Her whole office has flu.','Runny nose, fever and aches. My friend says antibiotics will fix it.'],
+ ['scrape','Aqil',9,'m',0,'Footballer','Fell on the school field.','I scraped my knee. It’s dirty and it stings!'],
+ ['scrape','Mei Xin',14,'f',0,'Student','Fell off her bicycle on a gravel road.','My elbow is scraped and full of dirt.'],
+ ['floor','Kak Ros',44,'f',1,'Ward cleaner','A patient vomited on the ward floor.','What should I use so the germs don’t spread?'],
+ ['floor','Pak Din',59,'m',0,'School caretaker','A stomach bug is going around the school.','Which cleaner kills the germs on the toilets and floors?'],
+ ['dust','Cik Nurul',22,'f',1,'Student','Spring-cleaning her room before Raya.','Every time I clean I sneeze, my eyes itch and water.'],
+ ['dust','Daniel',25,'m',0,'Librarian','Sorts dusty old books every day.','I can’t stop sneezing at work and my eyes are itchy.'],
+ ['stuffy','Encik Hisham',32,'m',0,'Bus driver','Has a blocked nose for three days.','My nose is completely blocked. I can’t breathe through it.'],
+ ['anaph','Pak Ali',50,'m',0,'Gardener','Was stung by a bee five minutes ago.','(gasping) Bee... sting... my throat... can’t breathe...'],
+ ['anaph','Lily',13,'f',0,'Student','Ate satay sauce. She has a peanut allergy.','(wheezing) My throat... is closing...'],
+ ['schizo','Encik Zul',30,'m',0,'Clerk','His psychiatrist diagnosed schizophrenia.','I keep hearing voices that nobody else hears.'],
+ ['bipolar','Cik Hani',26,'f',1,'Designer','Her psychiatrist diagnosed bipolar disorder.','Some weeks I can’t get out of bed, other weeks I can’t stop.'],
+ ['abuse','Kevin',17,'m',0,'At the pharmacy counter','Says it’s “for chilling with friends”.','Can I get three bottles of cough syrup? No, I don’t have a cough.'],
+ ['abuse','Amin',16,'m',0,'At the pharmacy counter','His friends dared him to buy codeine syrup.','Uh... I need codeine syrup. A lot. It’s not for a cough.']
+];
+
+const CATS=[
+ {id:'all',n:'Random patients',d:'Anyone could walk in. Mixed traditional and modern cases.',img:'question'},
+ {id:'trad',n:'Traditional cases',d:'Patients the Daifu can treat with herbs, if you choose well.',img:'mortar'},
+ {id:'pain',n:'Pain and fever',d:'Analgesics: simple, NSAIDs and opioids.',img:'pills'},
+ {id:'germ',n:'Infections and germs',d:'Antibiotics, antiseptics and disinfectants.',img:'germ'},
+ {id:'allergy',n:'Allergies and emergencies',d:'Antihistamines, decongestants, epinephrine.',img:'flower'},
+ {id:'body',n:'Stomach, skin and heart',d:'Everyday problems from the herb garden.',img:'tree'},
+ {id:'mind',n:'Mind and misuse',d:'Antipsychotics, side effects and drug abuse.',img:'brain'}
+];
+const PLACE={hosp:'bg-hosp',clinic:'bg-clinic',lab:'bg-lab',allergy:'bg-allergy',pharm:'bg-pharm'};
+const PLACEN={hosp:'HERMAN LOI’S HOSPITAL · WARD',clinic:'HERMAN LOI’S HOSPITAL · CLINIC',lab:'HERMAN LOI’S HOSPITAL · LAB',allergy:'HERMAN LOI’S HOSPITAL · ALLERGY UNIT',pharm:'HERMAN LOI’S HOSPITAL · PHARMACY'};
+
+
+
+/* ---------- medicine pictures, prices, videos ---------- */
+Object.assign(M.grapeseed,{img:'m-grapeseed.svg'});Object.assign(M.greentea,{img:'m-greentea.svg'});Object.assign(M.lavender,{img:'m-lavender.svg'});Object.assign(M.morphine,{img:'m-morphine.svg'});Object.assign(M.streptomycin,{img:'m-streptomycin.svg'});
+M.refer.img=null;M.none.img=null;
+const imgSrc=m=>m.img?('a/'+(m.img.includes('.')?m.img:m.img+'.webp')):null;
+const medPic=(k,alt='')=>{const m=M[k],s=imgSrc(m);return s?`<img src="${s}" alt="${esc(alt)}" loading="lazy">`:svgIco[m.ico](m.c||'#eef')};
+const PRICE={aloe:10,ginseng:10,grapeseed:10,ginger:10,garlic:10,greentea:10,peppermint:10,lavender:10,pegaga:10,tongkat:10,tamarind:10,lemongrass:10,paracetamol:12,aspirin:12,ibuprofen:12,codeine:20,morphine:30,penicillin:18,streptomycin:22,iodine:10,h2o2:10,bleach:10,cetirizine:12,oxymetazoline:14,epinephrine:30,haloperidol:25};
+const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const VID={aloe:YT('aloe vera medicinal uses'),ginseng:YT('ginseng health benefits explained'),grapeseed:YT('grape seed extract benefits'),ginger:YT('ginger medicinal uses stomach nausea'),garlic:YT('garlic health benefits cholesterol blood pressure'),greentea:YT('green tea health benefits'),peppermint:YT('peppermint oil medicinal uses'),lavender:YT('lavender oil aromatherapy benefits'),pegaga:YT('pegaga centella asiatica khasiat'),tongkat:YT('tongkat ali eurycoma longifolia'),tamarind:YT('tamarind health benefits'),lemongrass:YT('lemongrass medicinal uses'),
+ paracetamol:'https://www.youtube.com/watch?v=9mcuIc5O-DE',aspirin:'https://www.youtube.com/watch?v=9mcuIc5O-DE',ibuprofen:'https://www.youtube.com/watch?v=9mcuIc5O-DE',codeine:YT('how do opioids work codeine'),morphine:YT('how does morphine work'),
+ penicillin:'https://www.youtube.com/watch?v=xZbcwi7SfZE',streptomycin:'https://www.youtube.com/watch?v=o2C-A2OTYQY',iodine:YT('antiseptic vs disinfectant difference'),h2o2:YT('hydrogen peroxide wound antiseptic'),bleach:YT('antiseptic vs disinfectant difference'),
+ cetirizine:YT('how do antihistamines work'),oxymetazoline:YT('how do nasal decongestants work'),epinephrine:YT('anaphylaxis epinephrine explained'),haloperidol:YT('how antipsychotic medication works')};
+const VIDN={paracetamol:'TED-Ed: How do pain relievers work?',aspirin:'TED-Ed: How do pain relievers work?',ibuprofen:'TED-Ed: How do pain relievers work?',penicillin:'Kurzgesagt: The antibiotic apocalypse explained',streptomycin:'CDC: Antibiotic resistance'};
+const SIDE={paracetamol:'Too much can harm the liver.',aspirin:'Can cause stomach bleeding; children must not take it (Reye’s syndrome).',ibuprofen:'Can cause stomach bleeding, heart attack and stroke risk; take after meals.',codeine:'Drowsiness, dizziness, constipation, nausea; dependence over time.',morphine:'Drowsiness, constipation, nausea; addiction over time.',penicillin:'Allergic reaction in some people; vomiting, nausea, diarrhoea, bloating.',streptomycin:'Vomiting, nausea, diarrhoea. Finish the course.',iodine:'Can dry out the skin and kill skin cells. Use with caution.',h2o2:'Can dry out the skin and kill skin cells. Use with caution.',bleach:'Concentrated: avoid contact with body skin.',cetirizine:'Drowsiness, dizziness, blurry vision, dry mouth.',oxymetazoline:'Drowsiness, dizziness, dry mouth.',epinephrine:'Prescription only. Used in emergencies.',haloperidol:'Drowsiness, sedation, weight gain, movement disorders.'};
+
+/* ---------- realistic patient portraits ---------- */
+const SK=['#f7d7bd','#efc7a2','#e2ad84','#cd9467','#ad7650','#8c5a3a'],HC=['#1b1410','#2a1c14','#3a2418','#4a2f1c','#141414'],SH=['#4a90e2','#e0574a','#4fb07a','#e8b53a','#8a6ac8','#e07ab0','#2f7de1','#d98a3d','#5a6b7c','#2a9d8f'],HJ=['#7a2e4a','#3d6b8a','#2a4a6a','#6a2a6a','#4a7a5a','#c0507a','#5a3a2a','#1f3b5c','#d4a373'],IR=['#4a2c1a','#3a2414','#5a3a1e','#2a1a10'];
+function lookFor(p){const age=p[2],g=p[3],hij=p[4];let h=0;for(const ch of p[1])h=(h*31+ch.charCodeAt(0))>>>0;const r=n=>(h=(h*1103515245+12345)>>>0)%n;return{skin:SK[r(SK.length)],hc:age>58?(g==='m'?'#cfcfcf':'#dcdcdc'):HC[r(HC.length)],shirt:SH[r(SH.length)],hj:HJ[r(HJ.length)],iris:IR[r(IR.length)],hij,g,kid:age<13,teen:age>=13&&age<20,old:age>58,style:r(3)}}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+let FID=0;
+function face(o,mood){
+ const id='f'+(++FID),s=o.skin,sd=shade(s,-.16),sl=shade(s,.18),hc=o.hc,hd=shade(hc,-.25),hl=shade(hc,.3),dead=mood==='dead';
+ // proportions: head top 34, chin 150 (height 116), width 86 (x 57–143). Eye line at the midpoint (92), nose base halfway eye→chin (121), mouth a third below the nose (131), ears between brow and nose base.
+ const kid=o.kid,cy=kid?96:92,chin=kid?146:150,cw=kid?46:43,ey=cy+2,nb=kid?118:121,my=kid?129:132,ex=kid?19:18;
+ const facePath=`M100 34C${100+cw*.78} 34 ${100+cw} 56 ${100+cw} ${cy}C${100+cw} ${cy+30} ${100+cw*.62} ${chin-8} 100 ${chin}C${100-cw*.62} ${chin-8} ${100-cw} ${cy+30} ${100-cw} ${cy}C${100-cw} 56 ${100-cw*.78} 34 100 34Z`;
+ let d=`<defs><radialGradient id="${id}s" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${sl}"/><stop offset=".7" stop-color="${s}"/><stop offset="1" stop-color="${sd}"/></radialGradient><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${hd}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(o.shirt,.12)}"/><stop offset="1" stop-color="${shade(o.shirt,-.22)}"/></linearGradient><linearGradient id="${id}j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(o.hj,.15)}"/><stop offset="1" stop-color="${shade(o.hj,-.25)}"/></linearGradient><clipPath id="${id}k"><path d="${facePath}"/></clipPath></defs>`;
+ let g='';
+ const sw=kid?62:80;// half shoulder width
+ // back hair / hijab back
+ if(o.hij)g+=`<path d="M100 22C140 22 160 52 160 96c0 34-6 60-12 78l${sw-48} 20c6 6 10 26 10 56H${100-sw-10}c0-30 4-50 10-56l${sw-48} -20c-6-18-12-44-12-78 0-44 20-74 60-74z" fill="url(#${id}j)"/>`;
+ else if(o.g==='f'&&!o.old)g+=`<path d="M100 26c34 0 52 26 52 64 0 30 4 60 10 ${o.style===1?84:104}c-18 8-44 10-62 10s-44-2-62-10c6-${o.style===1?84-60:104-60} 10-${o.style===1?24:44} 10-74 0-38 18-64 52-64z" fill="url(#${id}h)"/>`;
+ // shoulders and shirt
+ g+=`<path d="M${100-sw} 250C${100-sw} 206 ${100-sw*.55} 186 100 184C${100+sw*.55} 186 ${100+sw} 206 ${100+sw} 250Z" fill="url(#${id}c)"/>`;
+ // neck
+ g+=`<path d="M86 ${chin-14}h28v${190-chin}c0 6-6 10-14 10s-14-4-14-10z" fill="${s}"/><path d="M86 ${chin-12}c6 8 22 8 28 0v10c-8 6-20 6-28 0z" fill="${sd}" opacity=".55"/>`;
+ if(!o.hij)g+=`<path d="M${100-22} 186l22 ${kid?18:22} 22-${kid?18:22}" fill="none" stroke="${shade(o.shirt,-.3)}" stroke-width="3"/>`;
+ // ears (between brow line and nose base)
+ if(!o.hij)g+=`<ellipse cx="${100-cw-2}" cy="${(ey+nb)/2-2}" rx="7" ry="13" fill="${s}"/><ellipse cx="${100+cw+2}" cy="${(ey+nb)/2-2}" rx="7" ry="13" fill="${s}"/><path d="M${100-cw-4} ${ey}q-3 8 0 16M${100+cw+4} ${ey}q3 8 0 16" stroke="${sd}" stroke-width="2" fill="none"/>`;
+ // face
+ g+=`<path d="${facePath}" fill="url(#${id}s)"/>`;
+ // tints (clipped to face)
+ const tint={sick:'#9ad17a',worse:'#ff5040',liver:'#e8d23a',rash:'#ff6a5a'}[mood];
+ if(tint)g+=`<g clip-path="url(#${id}k)"><rect x="0" y="0" width="200" height="200" fill="${tint}" opacity="${mood==='worse'?.2:.22}"/></g>`;
+ // hair front
+ if(o.hij)g+=`<path d="M100 26C138 26 152 56 152 92c0 24-6 46-16 62 4-18 6-36 6-54 0-32-14-56-42-60-28 4-42 28-42 60 0 18 2 36 6 54-10-16-16-38-16-62 0-36 14-66 52-66z" fill="url(#${id}j)"/><path d="M60 64c10-18 24-26 40-26s30 8 40 26c-12-10-26-14-40-14s-28 4-40 14z" fill="${shade(o.hj,-.12)}"/><path d="M${100-cw+4} ${cy+38}c10 26 26 ${chin-cy-14} 46 ${chin-cy-10}s36-${chin-cy-28} 46-${chin-cy-10}l12 44c-16 14-36 22-58 22s-42-8-58-22z" fill="url(#${id}j)"/>`;
+ else if(o.g==='m'){
+  if(o.old&&o.style===0)g+=`<path d="M58 92c-2-18 2-30 10-38M142 92c2-18-2-30-10-38" stroke="url(#${id}h)" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  else if(o.style===2)g+=`<path d="M56 90C52 50 72 28 100 28s48 22 44 62c-4-14-10-24-20-30-16 6-40 6-58-4-6 8-9 20-10 34z" fill="url(#${id}h)"/><path d="M74 40c14 8 36 10 56 6" stroke="${hl}" stroke-width="3" fill="none" opacity=".6"/>`;
+  else g+=`<path d="M56 92C52 48 72 26 100 26s48 22 44 66c-3-16-8-26-16-32-8 4-22 6-36 4-12-2-22-6-28-10-4 8-7 22-8 38z" fill="url(#${id}h)"/><path d="M96 30c-10 10-14 18-14 26" stroke="${hd}" stroke-width="2" fill="none"/>`;
+ }else{
+  g+=`<path d="M56 96C52 52 72 28 100 28s48 24 44 68c-6-22-18-36-34-42-6 10-20 18-40 22-6 4-11 10-14 20z" fill="url(#${id}h)"/><path d="M80 40c10-6 26-8 40-2" stroke="${hl}" stroke-width="3" fill="none" opacity=".55"/>`;
+  if(o.style===1)g+=`<circle cx="100" cy="24" r="12" fill="url(#${id}h)"/>`;
+ }
+ // eyebrows (worried when unwell)
+ const wor=['sick','worse','rash','liver'].includes(mood),bw=o.g==='f'?2.6:3.6,bc=o.old?'#9a9a9a':shade(hc,-.1);
+ g+=wor?`<path d="M${100-ex-11} ${ey-11}q8-6 17 -9M${100+ex+11} ${ey-11}q-8-6-17-9" stroke="${bc}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`:`<path d="M${100-ex-11} ${ey-10}q9-7 19-2M${100+ex+11} ${ey-10}q-9-7-19-2" stroke="${bc}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+ // eyes: spaced one eye-width apart
+ const eyeW=8.5,eyeH=kid?6:5.2;
+ if(dead)g+=`<g stroke="#2a2222" stroke-width="3" stroke-linecap="round">${[100-ex,100+ex].map(x=>`<path d="M${x-6} ${ey-5}l12 10M${x+6} ${ey-5}l-12 10"/>`).join('')}</g>`;
+ else if(mood==='sleep')g+=[100-ex,100+ex].map(x=>`<path d="M${x-eyeW} ${ey}q${eyeW} 5 ${eyeW*2} 0" stroke="#2a1a14" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('')+`<text x="146" y="58" font-family="Lato,Arial" font-weight="900" font-size="20" fill="#7fb3ff">z<tspan font-size="14" dy="-10">z</tspan></text>`;
+ else for(const x of [100-ex,100+ex]){
+  const lid=mood==='sick'?eyeH*.55:mood==='worse'||mood==='liver'?eyeH*.25:0;
+  g+=`<ellipse cx="${x}" cy="${ey}" rx="${eyeW}" ry="${eyeH}" fill="${mood==='liver'?'#f4eab0':'#fff'}"/><circle cx="${x}" cy="${ey+.4}" r="${kid?4.4:4}" fill="${o.iris}"/><circle cx="${x}" cy="${ey+.4}" r="1.9" fill="#0a0606"/><circle cx="${x+1.4}" cy="${ey-1.2}" r="1.1" fill="#fff"/>`;
+  if(lid)g+=`<path d="M${x-eyeW-1} ${ey}a${eyeW+1} ${eyeH+1} 0 0 1 ${eyeW*2+2} 0v${-eyeH-2}h${-eyeW*2-2}z" transform="translate(0 ${lid})" fill="${s}"/>`;
+  g+=`<path d="M${x-eyeW} ${ey+(lid?lid*.5:0)}q${eyeW} ${-eyeH*1.6+lid} ${eyeW*2} 0" stroke="#2a1a14" stroke-width="${o.g==='f'?2.4:1.8}" fill="none" stroke-linecap="round"/>`;
+  if(o.g==='f'&&!o.kid)g+=`<path d="M${x+(x<100?-eyeW:eyeW)} ${ey-1}l${x<100?-3:3} -3" stroke="#2a1a14" stroke-width="1.6" stroke-linecap="round"/>`;
+ }
+ // nose (base halfway between eyes and chin)
+ g+=`<path d="M100 ${ey+6}c-1 8-4 ${nb-ey-12} -5 ${nb-ey-8}" stroke="${sd}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M93 ${nb-2}q7 5 14 0" stroke="${sd}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ // cheeks
+ if(!dead&&!wor)g+=`<ellipse cx="${100-ex-6}" cy="${nb-3}" rx="9" ry="5" fill="#f08a8a" opacity=".3"/><ellipse cx="${100+ex+6}" cy="${nb-3}" rx="9" ry="5" fill="#f08a8a" opacity=".3"/>`;
+ // mouth (a third of the way from nose to chin)
+ const lip=o.g==='f'?'#c45a5a':shade(s,-.32);
+ if(dead)g+=`<path d="M92 ${my}h16" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>`;
+ else if(mood==='happy')g+=`<path d="M88 ${my-2}q12 12 24 0q-12 4-24 0z" fill="#8a2a2a"/><path d="M90 ${my-1}q10 3 20 0v2q-10 3-20 0z" fill="#fff"/><path d="M88 ${my-2}q12 12 24 0" stroke="${lip}" stroke-width="1.8" fill="none"/>`;
+ else if(mood==='ok'||mood==='sleep')g+=`<path d="M91 ${my}q9 5 18 0" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ else if(mood==='sick')g+=`<path d="M91 ${my+1}q3-3 6 0t6 0t6 0" stroke="${lip}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+ else g+=`<path d="M90 ${my+3}q10-8 20 0" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ // age lines and glasses
+ if(o.old&&!dead)g+=`<path d="M${100-ex-12} ${ey+8}l-5 3M${100+ex+12} ${ey+8}l5 3M84 52q16-4 32 0M88 ${my-8}q-6 6-4 12M112 ${my-8}q6 6 4 12" stroke="${sd}" stroke-width="1.4" fill="none" opacity=".8"/><g fill="#ffffff22" stroke="#333" stroke-width="2"><rect x="${100-ex-12}" y="${ey-8}" width="24" height="16" rx="6"/><rect x="${100+ex-12}" y="${ey-8}" width="24" height="16" rx="6"/></g><path d="M${100-ex+12} ${ey-2}q6-3 12 0" stroke="#333" stroke-width="2" fill="none"/>`;
+ // mood extras
+ if(mood==='worse')g+=`<path d="M146 66c4 7 4 12 0 14s-5-7 0-14z" fill="#8fd0ff"/><path d="M54 76c3 6 3 10 0 12s-4-6 0-12z" fill="#8fd0ff"/>`;
+ if(mood==='rash')g+=[[80,112],[122,112],[90,72],[114,70],[70,96],[132,96],[100,142],[86,140],[116,138],[104,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#d8302a" opacity=".7"/>`).join('');
+ if(mood==='sick')g+=`<path d="M60 70c3 6 3 10 0 12s-4-6 0-12z" fill="#8fd0ff"/>`;
+ if(dead)g+=`<ellipse cx="100" cy="16" rx="30" ry="7" fill="none" stroke="#f6c445" stroke-width="4"/>`;
+ const body=kid?`<g transform="translate(14 22) scale(.86)">${g}</g>`:g;
+ return `<svg viewBox="0 0 200 250" class="${dead?'dead':''}" role="img" aria-label="Patient">${d}${body}</svg>`;
+}
+
+/* ---------- state ---------- */
+const KEY='hlclinic-v2',WAIT_MS=4*60*1000;
+let G={coins:80,inv:{},done:{},seen:[],vid:{},queue:[],stats:{cured:0,failed:0,died:0,pts:0}};
+const hot=window.claude?.hot;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}try{hot?.snapshot(()=>G)}catch(e){}paint()}
+let tt;function toast(t,bad){const e=$('#toast');e.textContent=t;e.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>e.className='toast'+(bad?' bad':''),3800)}
+function addCoins(n,why){G.coins+=n;save();toast(`+${n} coins · ${why}`)}
+const total=()=>Object.values(G.inv).reduce((a,b)=>a+b,0);
+
+/* ---------- cabinet ---------- */
+function paintShelf(){
+ $('#shelf').innerHTML=MK.map(k=>{const n=G.inv[k]||0;return `<button class="item" data-buy="${k}"><span class="tag ${M[k].t==='m'?'m':''}">${M[k].t==='m'?'Modern':'Herb'}</span>${medPic(k,M[k].n)}<b>${esc(M[k].n)}</b><small>${esc(M[k].cls)}</small><span class="row2"><span class="pr">🪙 ${PRICE[k]}</span><span class="st ${n?'':'z'}">${n?n+' in stock':'Used up'}</span></span></button>`}).join('');
+}
+function openBuy(k){
+ const m=M[k],n=G.inv[k]||0,p=PRICE[k];
+ openOv(`Buy ${m.n}`,`<div class="buy"><img src="${imgSrc(m)}" alt="${esc(m.n)}"><div><div class="eyebrow">${esc(m.cls.toUpperCase())}</div><h3 style="font-size:28px">${esc(m.n)}</h3><p>${esc(m.uses)}</p><p style="color:var(--mut)">${esc(m.how)}</p><p><b>In stock:</b> ${n} · <b>Price:</b> 🪙 ${p} each · <b>Your coins:</b> 🪙 ${G.coins}</p><div class="qty">${[1,3,5].map(q=>`<button class="btn ${G.coins>=p*q?'':'o'}" data-pay="${k}" data-q="${q}" ${G.coins>=p*q?'':'disabled'}>Buy ${q} · 🪙 ${p*q}</button>`).join('')}</div>${G.coins<p?`<p style="color:#ffb0a6;margin-top:12px">Not enough coins. Complete a quiz to earn more.</p><button class="btn b2" data-go="quiz">Go to the quiz</button>`:''}</div></div>`);
+}
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['e','Chemicals used for medical purposes are called…',['medicines','cosmetics','additives','detergents']],
+ ['e','Traditional medicines come from…',['plants and animals','laboratories only','minerals only','plastics']],
+ ['e','Traditional medicines help the body heal itself, so they work…',['slowly','instantly','only at night','never']],
+ ['e','Any natural or artificial medicine used to cure disease is called a…',['drug','vitamin','tonic','food']],
+ ['e','Analgesics are commonly known as…',['painkillers','antibiotics','antiseptics','vitamins']],
+ ['e','Which herb is used for sunburn?',['Aloe vera','Garlic','Tongkat Ali','Ginseng']],
+ ['e','Garlic helps lower…',['cholesterol and blood pressure','body temperature','hair loss','mosquito bites']],
+ ['e','Ginger treats…',['stomach ache and nausea','broken bones','anaphylaxis','schizophrenia']],
+ ['e','What should you use to clean the classroom floor?',['Disinfectant','Antibiotic','Antiseptic','Painkiller']],
+ ['e','Antiseptics are applied…',['externally on the skin','by swallowing','on floors only','as a nasal spray']],
+ ['e','Too much paracetamol can damage the…',['liver','heart','lungs','eyes']],
+ ['e','Modern medicines are ____ in the laboratory.',['synthesised','grown','mined','caught']],
+ ['e','How should you take antibiotics?',['Finish the whole course','Stop when you feel better','Share with family','Take double the dose']],
+ ['e','Pegaga (Centella asiatica) helps…',['wounds heal','stop sneezing','clean floors','reduce malaria only']],
+ ['e','Lemongrass oil is used in…',['mosquito repellent','bleach','antibiotics','epinephrine']],
+ ['m','Which of these medicines is an NSAID?',['Ibuprofen','Paracetamol','Morphine','Codeine']],
+ ['m','Children should not take…',['aspirin','paracetamol','water','vitamin C']],
+ ['m','NSAIDs should be taken ____ meals.',['after','before','instead of','without']],
+ ['m','Opioids such as codeine can cause…',['addiction','an instant cure','hair growth','allergy cure']],
+ ['m','Antibiotics have no effect on…',['viruses','bacteria','pneumonia','tuberculosis']],
+ ['m','Side effects of traditional medicine include nausea, thirst and…',['diarrhoea','sneezing','hair loss','sunburn']],
+ ['m','Some herbs used in traditional medicine are highly…',['toxic','sweet','expensive','magnetic']],
+ ['m','Penicillin treats…',['pneumonia and middle ear infections','anaphylaxis','dust allergy','schizophrenia']],
+ ['m','Streptomycin treats…',['tuberculosis and whooping cough','sunburn','headache','stuffy nose']],
+ ['m','A person allergic to penicillin carries…',['an Allergy Alert Card','a library card','a herbal tonic','an epinephrine leaflet only']],
+ ['m','Antihistamines counter the effects of…',['histamine','bacteria','glucose','oxygen']],
+ ['m','Decongestants such as oxymetazoline…',['clear a stuffy nose','kill bacteria','cure allergies','reduce fever']],
+ ['m','Compared to an antiseptic, a disinfectant is…',['stronger and kills all pathogens','weaker','safe to drink','only used on skin']],
+ ['m','One antibiotic tablet three times a day means one every…',['8 hours','3 hours','12 hours','24 hours']],
+ ['m','Antipsychotic drugs…',['reduce symptoms of mental illness','cure mental illness','kill bacteria','stop sneezing']],
+ ['h','Someone has anaphylaxis. Which drug is used?',['Epinephrine','Paracetamol','Penicillin','Haloperidol']],
+ ['h','Which is a strong opioid?',['Morphine','Codeine','Tramadol','Paracetamol']],
+ ['h','Side effects of antipsychotics include…',['drowsiness, weight gain and movement disorders','sunburn and hair loss','instant addiction','stomach bleeding only']],
+ ['h','A person with schizophrenia may…',['hear or see things that are not real','sneeze when near dust','have a broken arm','have high cholesterol']],
+ ['h','Bipolar disorder is…',['swings between depression and mania','an allergy to pollen','a bacterial infection','a skin disease']],
+ ['h','Taking medicine purposely in high doses without a prescription is…',['drug abuse','a full course','aromatherapy','a vaccine']],
+ ['h','Which of these is an antiseptic?',['Hydrogen peroxide','Sodium hypochlorite','Formaldehyde','Alcohol (for floors)']],
+ ['h','A patient with joint pain and a past stomach ulcer should get…',['paracetamol','aspirin','ibuprofen','morphine']],
+ ['h','Grape seed extract treats…',['arteriosclerosis (hardening of the arteries)','tuberculosis','anaphylaxis','dust allergy']],
+ ['h','Why is paracetamol suitable for children?',['It does not irritate the stomach','It is the strongest painkiller','It is an antibiotic','It cures viruses']],
+ ['h','Tamarind is used to…',['reduce malaria fever and coughing','clean floors','treat schizophrenia','treat anaphylaxis']],
+ ['h','Side effects of anti-allergy drugs include…',['drowsiness, blurry vision and dry mouth','stomach bleeding','addiction to sneezing','sunburn']],
+ ['h','Besides pain, codeine is also used as a…',['cough suppressant','disinfectant','decongestant','laxative']],
+ ['h','Is there a cure for allergies?',['No, drugs only control the symptoms','Yes, antibiotics cure them','Yes, epinephrine cures them','Yes, ginger cures them']],
+ ['h','Stopping antibiotics without the doctor’s approval may lead to…',['bacteria resistant to the antibiotic','a faster cure','fewer side effects','immunity to viruses']]
+];
+
+const LV={e:{n:'Easy',cls:'',q:5,pass:4,per:8,bonus:30,d:'5 questions. Get 4 right to pass.'},m:{n:'Medium',cls:'m',q:8,pass:6,per:12,bonus:60,d:'8 questions. Get 6 right to pass.'},h:{n:'Hard',cls:'h',q:10,pass:8,per:18,bonus:120,d:'10 questions. Get 8 right to pass.'}};
+$('#qz').innerHTML=Object.entries(LV).map(([k,l])=>`<div class="lvl ${l.cls}"><span class="tag">${l.n.toUpperCase()}</span><h3>${l.n} quiz</h3><div class="big">up to 🪙 ${l.q*l.per+l.bonus}</div><p>${l.d} 🪙 ${l.per} per correct answer, plus 🪙 ${l.bonus} for passing.</p><button class="btn" data-quiz="${k}">Start ${l.n.toLowerCase()} quiz</button></div>`).join('');
+let Q=null;
+function startQuiz(lv){Q={lv,qs:shuffle(QZ.filter(q=>q[0]===lv)).slice(0,LV[lv].q).map(q=>({t:q[1],o:shuffle(q[2].map((x,i)=>[x,i===0]))})),i:0,score:0,ans:null};drawQuiz()}
+function drawQuiz(){
+ const l=LV[Q.lv];
+ if(Q.i>=Q.qs.length){
+  const win=Q.score>=l.pass,c=Q.score*l.per+(win?l.bonus:0);
+  if(c)addCoins(c,`${l.n} quiz`);
+  openOv(`${l.n} quiz`,`<div style="text-align:center"><img src="a/${win?'trophy':'hourglass'}.webp" alt="" style="height:140px;margin:0 auto"><h3 style="font-size:34px;margin:8px 0">${Q.score} / ${Q.qs.length}</h3><p>${win?'Passed!':`You need ${l.pass} correct for the pass bonus.`} You earned <b class="g">🪙 ${c}</b>. You now have 🪙 ${G.coins}.</p><p><button class="btn" data-go="cabinet">Spend coins in the cabinet</button> <button class="btn o" data-quiz="${Q.lv}">Play again</button></p></div>`);return}
+ const q=Q.qs[Q.i];
+ openOv(`${l.n} quiz · question ${Q.i+1} of ${Q.qs.length}`,`<div class="prog"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><h3 style="font-size:24px;margin:14px 0">${esc(q.t)}</h3><div class="ans">${q.o.map(([t,c],i)=>`<button data-qa="${i}" class="${Q.ans!==null?(c?'r':(Q.ans===i?'w':'')):''}" ${Q.ans!==null?'disabled':''}>${'ABCD'[i]} · ${esc(t)}</button>`).join('')}</div>${Q.ans!==null?`<p>${q.o[Q.ans][1]?'✓ Correct! +'+l.per+' coins':'✗ The answer is: <b>'+esc(q.o.find(x=>x[1])[0])+'</b>'}</p><button class="btn" id="qnext">Next →</button>`:''}<p style="color:var(--mut);font-size:14px">Correct so far: ${Q.score}</p>`);
+}
+
+/* ---------- information ---------- */
+const TOP=[
+ {id:'trad',n:'Traditional',title:'Traditional medicine',img:'daifu',bg:'bg-ancient',paper:1,sl:[5,9],sub:'Welcome, young ones! Let this old Daifu share the wisdom of nature.',meds:['peppermint','aloe','ginseng','ginger','garlic','pegaga','tongkat','lavender','lemongrass','tamarind','greentea','grapeseed'],
+  intro:`<div class="flow"><span><b>From nature.</b> Made from plants and animals.</span><span><b>Not processed.</b> Not chemically processed in a laboratory.</span><span><b>Very old.</b> Passed down for thousands of years.</span><span><b>Works slowly.</b> Helps the body heal itself instead of suppressing symptoms.</span></div><p><b style="color:#b23a2b">Side effects:</b> nausea, thirst and diarrhoea. Some herbs are highly toxic. If not chosen properly, traditional medicine can worsen the disease or even result in death.</p>`,
+  q:['Why do traditional medicines work slowly?',['They help the body heal itself','They are made in a laboratory','They kill bacteria instantly','They are always injected'],0]},
+ {id:'modern',n:'Modern',title:'Modern medicine',img:'doctor',bg:'bg-hosp',sl:[27,29],sub:'Welcome to the hospital! Let me introduce the medicines made in a lab.',meds:[],
+  intro:`<p><b>Modern medicines are synthesised in the laboratory</b> from natural or artificial sources.</p><div class="mini"><div><img src="a/m-paracetamol.webp" alt="Tablets" loading="lazy"><b>Tablets</b>Swallowed whole.</div><div><img src="a/m-penicillin.webp" alt="Capsules" loading="lazy"><b>Capsules</b>Medicine inside a shell.</div><div><img src="a/m-spray.webp" alt="Sprays" loading="lazy"><b>Sprays</b>For the nose or throat.</div><div><img src="a/m-codeine.webp" alt="Syrups" loading="lazy"><b>Syrups</b>Liquid medicine.</div></div><div class="flow"><span><b>Exact dose:</b> every tablet has the same amount of medicine.</span><span><b>Works fast,</b> but can still have side effects. Follow the label!</span></div><h4 style="margin:16px 0 8px">Four groups on our journey</h4><div class="mini"><div><img src="a/tabs3.webp" alt="" style="object-fit:contain" loading="lazy"><b>Analgesics</b>Painkillers. Relieve pain and fever.</div><div><img src="a/germ.webp" alt="" style="object-fit:contain" loading="lazy"><b>Antimicrobials</b>Kill or slow the growth of germs.</div><div><img src="a/brain.webp" alt="" style="object-fit:contain" loading="lazy"><b>Antipsychotics</b>Medicines for the mind.</div><div><img src="a/flower.webp" alt="" style="object-fit:contain" loading="lazy"><b>Anti-allergies</b>Control allergic reactions.</div></div>`,
+  q:['Modern medicines are…',['Synthesised in the laboratory','Picked straight from plants','Never have side effects','Always slow to work'],0]},
+ {id:'analg',n:'Analgesics',title:'Analgesics',img:'tabs3',bg:'bg-pharm',sl:[32,34],sub:'Got a headache? Let me show you the three types of painkillers!',meds:['paracetamol','aspirin','ibuprofen','codeine','morphine'],
+  intro:`<p>Analgesics (painkillers) relieve pain without numbness or losing consciousness. Three classes: <b>simple analgesics</b> (paracetamol), <b>NSAIDs</b> (ibuprofen, aspirin) and <b>opioids</b> (weak: codeine, tramadol; strong: oxycodone, morphine).</p><div class="flow"><span><b>Aspirin:</b> children must not take it (Reye’s syndrome).</span><span><b>NSAIDs:</b> take after a meal and drink plenty of water.</span><span><b>Opioids:</b> prescription only; long use causes addiction.</span></div><p>Most analgesics are safe for short periods. Always follow the dose on the label or prescription.</p>`,
+  q:['Which painkiller is safest for a child with fever?',['Paracetamol','Aspirin','Morphine','Codeine'],0]},
+ {id:'anti',n:'Antimicrobials',title:'Antimicrobials',img:'germ',bg:'bg-lab',sl:[50,52],sub:'Welcome to the lab! Let’s fight the tiny germs.',meds:['penicillin','streptomycin','iodine','h2o2','bleach'],
+  intro:`<div class="flow"><span><b>Antibiotics</b> work inside the body. No effect on viruses.</span><span><b>Antiseptics</b> go on the skin.</span><span><b>Disinfectants</b> go on surfaces. Stronger; kill bacteria, fungi and viruses.</span></div><p><b>Why finish your antibiotics?</b> They kill most bacteria; stopping early lets the survivors multiply, and resistant bacteria need a stronger antibiotic. Some people are allergic to penicillin and carry an Allergy Alert Card.</p>`,
+  q:['What happens if you stop antibiotics too early?',['Bacteria can become resistant','You get cured faster','Viruses are killed','Nothing at all'],0]},
+ {id:'mind',n:'Mind',title:'Medicines for the mind',img:'brain',bg:'bg-clinic',sl:[57,59],sub:'Welcome to my clinic! Our brain can get sick too.',meds:['haloperidol'],
+  intro:`<div class="flow"><span><b>Schizophrenia:</b> may hear, see, smell or taste things that are not real (hallucinations), or believe false ideas (delusions).</span><span><b>Bipolar disorder:</b> long-term mood swings between extreme lows (depression) and extreme highs (mania).</span></div><p>Antipsychotic drugs (clozapine, chlorpromazine, haloperidol) treat schizophrenia, bipolar disorder, severe depression and severe anxiety. They <b>do not cure</b> mental illness; they reduce the symptoms. Take only as prescribed.</p>`,
+  q:['What do antipsychotic drugs do?',['Reduce the symptoms of mental illness','Cure mental illness completely','Kill bacteria','Stop sneezing'],0]},
+ {id:'allergy',n:'Allergies',title:'Allergy medicines',img:'flower',bg:'bg-allergy',sl:[62,64],sub:'Achoo! Let’s find out why we sneeze and how medicine helps.',meds:['cetirizine','oxymetazoline','epinephrine'],
+  intro:`<div class="flow"><span><b>Harmless thing:</b> pollen, dust or some foods</span><span><b>Immune system</b> overreacts</span><span><b>Histamine</b> is released</span><span><b>Symptoms:</b> sneezing, itching, swelling</span></div><p><b>No cure:</b> allergies cannot be cured, but anti-allergy drugs control them. Side effects: drowsiness, dizziness, blurry vision and a dry mouth. Take only the prescribed dose.</p>`,
+  q:['Which drug treats anaphylaxis?',['Epinephrine','Cetirizine','Paracetamol','Penicillin'],0]},
+ {id:'safe',n:'Use safely',title:'Use medicine the right way',img:'shield',bg:'bg-navy',sl:[67,68],sub:'Six questions to ask, and when medicine becomes dangerous.',meds:[],
+  intro:`<div class="mini"><div><b>A · Is it suitable?</b>Check for allergies, liver or kidney disease.</div><div><b>B · How much?</b>Too little does nothing; too much can poison.</div><div><b>C · How do you take it?</b>Swallow, suck, or apply on skin, eye or ear.</div><div><b>D · At what time?</b>Three times a day means every 8 hours.</div><div><b>E · Before or after meals?</b>Some need an empty stomach, others food.</div><div><b>F · For how long?</b>Finish antibiotics; stop others when symptoms go.</div></div><div class="flow"><span><b>High doses</b> without a prescription = drug abuse</span><span><b>Addiction</b> can develop</span><span><b>Overdose</b> damages organs like the liver</span><span><b>Coma or death</b> can follow</span></div><p>Example: teenagers buying cough syrup without a cough just to get high is serious drug abuse. Taking antibiotics prescribed to someone else can cause rashes and difficulty breathing.</p>`,
+  q:['One antibiotic tablet three times a day means one every…',['8 hours','3 hours','12 hours','24 hours'],0]}
+];
+let curTop='trad';
+const ytIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.5 3.6 12 3.6 12 3.6s-4.5 0-7.8.3c-.5.1-1.5.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.5 0 7.8-.3c.5-.1 1.5-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8z" fill="#fff"/><path d="M9.7 15.1V8.6l6 3.3z" fill="#e0302a"/></svg>';
+function paintTopic(){
+ $('#tabs').innerHTML=TOP.map(t=>`<button role="tab" aria-selected="${t.id===curTop}" class="${t.id===curTop?'on':''}" data-top="${t.id}"><img src="a/${t.img}.webp" alt="">${t.n}${G.done['q-'+t.id]?' ✓':''}</button>`).join('');
+ const t=TOP.find(x=>x.id===curTop);
+ $('#topic').innerHTML=`<article class="topic ${t.paper?'paper':''}"><div class="th" style="background-image:url(a/${t.bg}.webp)"><div><div class="eyebrow">${t.paper?'THE DAIFU EXPLAINS':'DR. HERMAN LOI EXPLAINS'}</div><h3>${t.title}</h3><p>${esc(t.sub)}</p></div><img src="a/${t.img}.webp" alt=""></div><div class="tb">${t.intro}
+ ${t.meds.map((k,i)=>{const m=M[k];return `<div class="bar" id="bar-${k}"><button aria-expanded="false" data-bar="${k}">${medPic(k,'')}<span><b>${esc(m.n)}</b><small>${esc(m.cls)}</small></span><span class="chev">⌄</span></button><div class="bb"><div>${medPic(k,m.n)}</div><div><h5>USES</h5><p>${esc(m.uses)}</p><h5>HOW IT IS USED</h5><p>${esc(m.how)}</p>${SIDE[k]?`<h5>SIDE EFFECTS AND WARNINGS</h5><p>${esc(SIDE[k])}</p>`:''}<h5>IN THE CABINET</h5><p>${G.inv[k]||0} in stock · 🪙 ${PRICE[k]} each <button class="btn o" style="min-height:36px;padding:4px 12px;margin-left:6px" data-buy="${k}">Buy</button></p><a class="yt" href="${VID[k]}" target="_blank" rel="noopener" data-vid="${k}">${ytIco} Watch video on YouTube</a>${G.vid[k]?'<span class="earned">✓ +5 coins earned</span>':'<span class="earned" style="color:var(--gold)">+5 coins the first time</span>'}<p style="font-size:13px;opacity:.75;margin-top:6px">${VIDN[k]?esc(VIDN[k]):'Opens a YouTube search for this medicine.'}</p></div></div></div>`}).join('')}
+ <p style="margin-top:14px"><button class="btn o" data-slide="${t.sl[0]}">See the slides for this topic (${t.sl[0]}–${t.sl[1]})</button></p>
+ <div class="mq" data-mid="q-${t.id}"><h4>Topic question · 🪙 25${G.done['q-'+t.id]?' · earned ✓':''}</h4>${G.done['q-'+t.id]?'<p style="margin:0">You already earned these coins. Take a quiz for more.</p>':`<p style="margin:0"><b>${esc(t.q[0])}</b></p><div class="ans">${shuffle(t.q[1].map((x,i)=>[x,i])).map(([x,i])=>`<button data-ans="${i===t.q[2]?1:0}">${esc(x)}</button>`).join('')}</div>`}</div></div></article>`;
+}
+
+/* ---------- slides ---------- */
+const NS=82;let SL=1;
+function drawSlides(){
+ if(!G.seen.includes(SL)){G.seen.push(SL);if(G.seen.length>=NS&&!G.done.slides){G.done.slides=1;G.coins+=100;toast('+100 coins · every slide seen')}save()}
+ openOv(`Slides · ${SL} of ${NS}`,`<div class="sv"><div class="big"><img src="s/s-${String(SL).padStart(2,'0')}.jpg" alt="Slide ${SL}"></div><div class="svnav"><button class="btn o" id="slPrev" ${SL<=1?'disabled':''}>← Previous</button><span>${G.seen.length} / ${NS} seen${G.done.slides?' · 🪙 100 earned':' · see all for 🪙 100'}</span><button class="btn" id="slNext" ${SL>=NS?'disabled':''}>Next →</button></div><div class="strip" id="strip">${Array.from({length:NS},(_,i)=>i+1).map(i=>`<button data-sl="${i}" class="${i===SL?'on':''} ${G.seen.includes(i)?'seen':''}" aria-label="Slide ${i}"><img src="s/s-${String(i).padStart(2,'0')}.jpg" alt="" loading="lazy"></button>`).join('')}</div></div>`);
+ $('#strip .on')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+
+/* ---------- overlay ---------- */
+const ov=$('#ov');
+function openOv(t,html){$('#ovT').textContent=t;$('#ovB').innerHTML=html;if(!ov.classList.contains('on')){ov.classList.add('on');document.body.style.overflow='hidden'}ov.scrollTop=0}
+function closeOv(){ov.classList.remove('on');if($('#game').classList.contains('on')){if(S&&!S.done&&!S.busy)drawVisit();else if(!S)drawCats()}else document.body.style.overflow=''}
+$('#ovX').onclick=closeOv;ov.addEventListener('click',e=>{if(e.target===ov)closeOv()});
+
+/* ---------- paint ---------- */
+function paint(){
+ $('#coinN').textContent=G.coins;$('#coinBig').textContent=G.coins;$('#stCured').textContent=G.stats.cured;$('#stFail').textContent=G.stats.failed;$('#stCases').textContent=P.length;
+ const w=G.queue.length;$('#waitPill').hidden=!w;$('#waitN').textContent=w;
+ $('#slProg').style.width=(G.seen.length/NS*100)+'%';$('#slTxt').textContent=`${G.seen.length} of ${NS} slides seen. ${G.done.slides?'Reward earned.':'See every slide to earn 🪙 100.'}`;
+ paintShelf();
+}
+
+/* ---------- phone: logo then rotate advice ---------- */
+const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
+const portrait=()=>matchMedia('(orientation:portrait)').matches;
+let rotDismissed=false,afterRot=null;
+function askRotate(then){if(isPhone()&&portrait()&&!rotDismissed){afterRot=then||null;$('#rotate').classList.add('on')}else then&&then()}
+function hideRotate(){$('#rotate').classList.remove('on');const f=afterRot;afterRot=null;f&&f()}
+$('#rotOk').onclick=()=>{rotDismissed=true;hideRotate()};
+matchMedia('(orientation:landscape)').addEventListener?.('change',e=>{if(e.matches&&$('#rotate').classList.contains('on'))hideRotate()});
+{const tips=['Stocking the medicine cabinet…','Brewing the Daifu’s herbal tea…','Calling Dr. Herman Loi…','Opening the waiting room…'];let ti=0;const tv=setInterval(()=>{const e=$('#tip');if(e)e.textContent=tips[++ti%tips.length]},1200);
+let gone=false;const endSplash=()=>{if(gone)return;gone=true;clearInterval(tv);$('#splash').classList.add('off');setTimeout(()=>{$('#splash')?.remove();askRotate(()=>{if(!G.profile)openReg()})},600)};
+setTimeout(endSplash,5200);$('#splash').addEventListener('click',endSplash);}
+
+/* ---------- GAME ---------- */
+let S=null,tick=null;const recent=[];const gb=$('#gbox');
+function openGame(){askRotate(()=>{$('#game').classList.add('on');document.body.style.overflow='hidden';if(ov.classList.contains('on'))ov.classList.remove('on');drawCats();if(!G.done.guide)showGuide(0)})}
+function leaveCase(){
+ clearInterval(tick);
+ if(S&&!S.done){G.queue.push({i:P.indexOf(S.p),at:S.at,hp:S.hp,t:Date.now(),chk:S.chk});toast(`${S.p[1]} is waiting to be treated`,1)}
+ S=null;save();
+}
+function closeGame(){leaveCase();$('#game').classList.remove('on');document.body.style.overflow='';paintTopic()}
+const qHP=q=>Math.max(0,Math.round(q.hp*(1-(Date.now()-q.t)/WAIT_MS)));
+function sweep(){
+ const now=Date.now(),gone=G.queue.filter(q=>now-q.t>=WAIT_MS);
+ if(!gone.length){const el=$('#wlist');if(el)el.innerHTML=wl();return}
+ G.queue=G.queue.filter(q=>now-q.t<WAIT_MS);
+ gone.forEach(q=>{G.stats.failed++;toast(`${P[q.i][1]} waited too long and was not treated`,1)});
+ save();if($('#game').classList.contains('on')&&!S)drawCats();
+}
+setInterval(sweep,5000);
+function hudG(){return `<div class="hudg"><b style="font-size:15px;margin-right:auto">Herman Loi’s Clinic</b><span>🪙 ${G.coins}</span><span>💊 ${total()}</span><span>🕒 ${G.queue.length} waiting</span><span>✓ ${G.stats.cured}</span><span>✗ ${G.stats.failed}</span><span>★ ${G.stats.pts}</span><button class="btn sm" data-g="cab">💊 Cabinet</button><button class="btn o sm" data-g="guide">Guide</button><button class="x" data-g="close" aria-label="Close game">×</button></div>`}
+function wl(){return G.queue.map((q,j)=>{const p=P[q.i],h=qHP(q),left=Math.max(0,Math.ceil((WAIT_MS-(Date.now()-q.t))/1000));return `<div class="wq">${face(lookFor(p),'sick')}<div><b>${esc(p[1])}</b>, ${p[2]} · ${esc(C[p[0]].sym[0])}<br><span style="color:#ffb0a6">Leaves in ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</span><div class="hpw" style="margin-top:4px"><div class="hp"><i style="width:${h}%"></i></div><b style="color:#fff;font-size:14px">${h}%</b></div></div><button class="btn rd" data-resume="${j}">Treat now</button></div>`}).join('')}
+function drawCats(){
+ clearInterval(tick);S=null;
+ gb.innerHTML=hudG()+`<div class="scene" style="background-image:url(a/bg-navy.webp);height:210px"><div class="who l"><img src="a/daifu.webp" alt="The Daifu" style="height:190px"></div><div class="who r"><img src="a/doctor.webp" alt="Dr. Herman Loi" style="height:200px"></div><div class="bub l" style="left:22%"><i>Daifu</i>Patients come to my herbal shop first. If herbs are not enough, send them to Dr. Herman Loi.</div></div>
+ ${G.queue.length?`<div class="wr" style="margin-top:16px"><h4>🕒 Waiting room · ${G.queue.length} patient${G.queue.length>1?'s':''}</h4><div id="wlist">${wl()}</div><p style="margin:6px 0 0;font-size:13px;color:#ffb0a6">Patients lose health while they wait. At 0% they leave untreated and count as failed.</p></div>`:''}
+ <div style="padding:16px 16px 10px"><h3 style="font-size:24px">Choose a category</h3><p style="color:var(--mut);margin:4px 0 0">${P.length} patient stories, picked at random.${total()<2?' <b style="color:var(--gold)">Your cabinet is nearly empty: tap 💊 Cabinet to buy medicines.</b>':''}</p></div><div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c.id}"><img src="a/${c.img}.webp" alt=""><div><b>${c.n}</b><span>${c.d} · ${P.filter(p=>c.id==='all'||C[p[0]].cat.includes(c.id)).length} stories</span></div></button>`).join('')}</div>`;
+}
+function startCase(p,opt={}){
+ const c=C[p[0]];
+ S={p,c,look:lookFor(p),at:opt.at||(c.start==='m'?'m':'t'),step:1,med:null,route:null,dose:null,hp:opt.hp??(c.timer?75:60),refN:0,note:'',retry:!!opt.retry,done:false,busy:false,chk:opt.chk||{listen:0,age:0,allergy:0,bg:0}};
+ drawVisit();
+ if(!S.chk.listen)setTimeout(()=>{if(S&&S.p===p){S.chk.listen=1;paintList()}},1400);
+ clearInterval(tick);
+ if(c.timer)tick=setInterval(()=>{if(!S||S.done)return clearInterval(tick);S.hp-=1;hpPaint();if(S.hp<=0){clearInterval(tick);result({f:'dead',title:'Out of time',m:'Anaphylaxis needs epinephrine within minutes. Help came too late.'},0)}},320);
+}
+function newPatient(cat){
+ const pool=P.filter(p=>cat==='all'||C[p[0]].cat.includes(cat));
+ let p=pick(pool),n=0;while(recent.includes(p[1])&&n++<20)p=pick(pool);
+ recent.push(p[1]);if(recent.length>Math.min(8,pool.length-1))recent.shift();
+ S&&(S.cat=cat);startCase(p);S.cat=cat;
+}
+const DOSE={low:'Less than the prescribed dose',exact:'The prescribed dose, at regular times',double:'Double the dose so it works faster',stop:'Prescribed dose, but stop once I feel better'};
+function CAB(){return S.at==='t'?[...MK.filter(k=>M[k].t==='t'),'refer','none']:[...MK.filter(k=>M[k].t==='m'),'none']}
+function hpPaint(){const b=$('#hpi'),n=$('#hpn');if(b){b.style.width=S.hp+'%';b.className=S.hp>=70?'ok':''}if(n)n.textContent=S.hp+'%'}
+function listItems(){const k=S.chk,hosp=S.at==='m';return [
+ ['Listen to the patient',k.listen],['Check the patient’s age',k.age],['Check for allergies',k.allergy],['Check background and history',k.bg],
+ [hosp?'Referred to hospital ✓':'Decide: herbs or hospital?',hosp||S.med!==null],['Choose the medicine',!!S.med&&S.med!=='refer'],['Choose how to take it',!!S.route||(S.med==='none'&&S.done)],['Choose the dose',!!S.dose||(S.med==='none'&&S.done)],['Give the medicine',S.done]]}
+function paintList(){const el=$('#clist');if(!el)return;const it=listItems();let nowSet=false;el.innerHTML=it.map(([t,y])=>{let c=y?'y':'';if(!y&&!nowSet){c='now';nowSet=true}return `<li class="${c}"><i></i>${esc(t)}</li>`}).join('')}
+function drawVisit(){
+ const {p,c,at}=S;const[,name,age,,,job,bg,say,ex]=p;
+ const hosp=at==='m';
+ const bgImg=hosp?PLACE[c.place||'hosp']:'bg-ancient';
+ const docLine=S.note||(hosp?(c.start==='m'?'I’m Dr. Herman Loi. How can I help?':'I’m Dr. Herman Loi. The Daifu sent you here. Let’s find the right modern medicine.'):'Welcome to my herbal shop. Tell this old Daifu what troubles you.');
+ const st=['Medicine','How to take','Dose'];
+ let a=`<div class="steps" style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">${st.map((s,i)=>`<span style="flex:1;min-width:80px;text-align:center;font:900 12.5px Lato;padding:7px 4px;border-radius:8px;background:${i+1===S.step?'var(--gold)':i+1<S.step?'var(--grn)':'#1d3554'};color:${i+1===S.step?'#2a1a00':i+1<S.step?'#fff':'var(--mut)'}">${i+1}. ${s}</span>`).join('')}</div>`;
+ if(S.step===1){
+  a+=`<h4>${hosp?'Choose a modern medicine':'Choose a traditional medicine'}</h4><p class="hint">${hosp?'Each medicine you give uses 1 from your cabinet.':'Pick a herb, or refer the patient to the hospital if herbs are not suitable.'} Red number = used up: tap it to buy more.</p><div class="cab">${CAB().map(k=>{const m=M[k],x=m.t==='x',n=G.inv[k]||0;return `<button class="md ${S.med===k?'sel':''} ${k==='refer'?'ref':''} ${k==='none'?'no':''} ${!x&&!n?'out':''}" data-med="${k}">${medPic(k)}${esc(m.n.split(' (')[0])}${x?'':`<em>${n}</em>`}</button>`}).join('')}</div>
+  ${S.med?`<div class="lbl"><b>${esc(M[S.med].n)}</b> · ${esc(M[S.med].uses)}</div>`:`<div class="lbl">Tap a medicine to read its label.</div>`}
+  <div class="gnav"><button class="btn o" data-g="cats">← Leave patient</button><button class="btn" data-g="next1" ${S.med?'':'disabled'}>${S.med==='refer'?'Refer to Dr. Herman Loi →':S.med==='none'?'Confirm decision':'Next →'}</button></div>`;
+ }else if(S.step===2){
+  a+=`<h4>How should ${esc(name.split(' ').pop())} take it?</h4><p class="hint">You chose <b>${esc(M[S.med].n)}</b>.</p><div class="ops">${Object.keys(R).map(k=>`<button class="op ${S.route===k?'sel':''}" data-route="${k}">${R[k]}</button>`).join('')}</div><div class="gnav"><button class="btn o" data-g="back">← Back</button><button class="btn" data-g="next2" ${S.route?'':'disabled'}>Next →</button></div>`;
+ }else{
+  a+=`<h4>What dose?</h4><p class="hint">Think about the label, and whether it must be taken as a full course.</p><div class="ops">${Object.keys(DOSE).map(k=>`<button class="op ${S.dose===k?'sel':''}" data-dose="${k}">${DOSE[k]}</button>`).join('')}</div><div class="gnav"><button class="btn o" data-g="back">← Back</button><button class="btn gr" data-g="give" ${S.dose?'':'disabled'}>Give medicine ✓</button></div>`;
+ }
+ const k=S.chk;
+ const fld=(key,label,val)=>k[key]?`<dt>${label}</dt><dd>${esc(val)}</dd>`:`<dt>${label}</dt><dd><button class="chk" data-chk="${key}">Check ${label.toLowerCase()}</button></dd>`;
+ gb.innerHTML=hudG()+`<div class="scene" style="background-image:url(a/${bgImg}.webp)"><div class="who l"><img src="a/${hosp?'doctor':'daifu'}.webp" alt="${hosp?'Dr. Herman Loi':'The Daifu'}"><span class="nm">${hosp?'Dr. Herman Loi':'Daifu'}</span></div><div class="who r" id="pat">${face(S.look,c.timer?'worse':'sick')}<span class="nm">${esc(name)}, ${age}</span></div><div class="bub l"><i>${hosp?'Dr. Herman Loi':'Daifu'}</i>${esc(docLine)}</div><div class="bub r"><i>${esc(name)}</i>${esc(say)}</div><span class="place">${hosp?PLACEN[c.place||'hosp']:'THE DAIFU’S HERBAL SHOP'}</span></div>
+ <div class="gp"><div class="left"><div class="file"><div class="fh"><span>Patient file</span><span>${esc(job)}</span></div><div class="fb"><dl><dt>Name</dt><dd>${esc(name)}</dd>${fld('age','Age',String(age))}${fld('allergy','Allergies',ex?.allergy||'None known')}${fld('bg','Background',bg)}<dt>Symptoms</dt><dd><ul>${c.sym.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></dd></dl>${k.allergy&&ex?.allergy?`<div class="flag">⚠ Allergy Alert Card: ${esc(ex.allergy)}</div>`:''}${c.timer?'<div class="flag">⚠ EMERGENCY: act fast!</div>':''}<div class="hpw"><span style="font-size:13px;color:#5a6b7c;font-weight:900">Health</span><div class="hp"><i id="hpi" style="width:${S.hp}%"></i></div><b id="hpn">${S.hp}%</b></div></div></div>
+ <div class="list"><h4><img src="a/scroll.webp" alt="">Doctor’s checklist</h4><ol id="clist"></ol></div></div><div class="act">${a}</div></div>`;
+ paintList();
+}
+function ambulance(then){
+ const sc=gb.querySelector('.scene');S.busy=true;
+ const fin=()=>{if(S)S.busy=false;then()};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
+ const im=document.createElement('img');im.src='a/ambulance.webp';im.className='amb';im.alt='';sc.appendChild(im);setTimeout(fin,1500);
+}
+function suggest(){
+ S.refN++;
+ const m=document.createElement('div');m.className='gm';
+ m.innerHTML=`<div class="sug" role="alertdialog" aria-label="Suggestion"><div class="sh"><img src="a/doctor.webp" alt=""><div><b style="font-size:18px">Suggestion from Dr. Herman Loi</b><br><span style="opacity:.85">The hospital is for cases herbs can’t handle.</span></div></div><div class="sb"><p><b>${esc(S.p[1])} can be treated with traditional medicine.</b> These symptoms are mild, everyday problems. Read the symptoms again and look for a herb whose uses match.</p><p style="color:#5a6b7c;font-size:14px">Tip: open each herb’s label in the cabinet. Unnecessary referrals cost 20 points.</p><button class="btn gr" data-g="stay">OK, stay with the Daifu</button></div></div>`;
+ gb.appendChild(m);S.med=null;
+}
+function evaluate(){
+ const {c,med,route,dose,at}=S;const m=M[med];
+ if(med==='refer'){
+  if(c.need==='t'){suggest();return}
+  S.at='m';S.step=1;S.med=null;S.route=null;S.dose=null;S.note='';ambulance(()=>{if(S)drawVisit()});return}
+ if(med==='none'){
+  if(c.ok.none)return result(null,c.ok.none);
+  if(c.timer)return result({f:'dead',m:c.herb?.m||'Without treatment the patient collapsed.'},0);
+  return result({f:'none',m:'The patient needed treatment, but you gave nothing. They went home still sick.'},0);
+ }
+ G.inv[med]=Math.max(0,(G.inv[med]||0)-1);save();
+ if(at==='t'&&c.need==='m')return result(c.herb||{f:'worse',m:'Herbs were not enough.'},0);
+ if(!c.ok[med]){
+  const b=(c.bad&&(c.bad[med]||c.bad._all));
+  if(med==='penicillin'&&S.p[8]?.allergy)return result({f:'allergy',m:'The patient is allergic to penicillin (Allergy Alert Card). A severe allergic reaction followed: rash, swelling and difficulty breathing.'+(S.chk.allergy?'':' You never checked their allergies!')},0);
+  if(b)return result(b,0);
+  return result({f:'none',m:(c.why&&c.why[med])||`${m.n} is used for: ${m.uses} It does not treat this problem.`},0);
+ }
+ if(!m.r.includes(route)){
+  const anti=['iodine','h2o2','bleach'].includes(med);
+  if(anti&&['oral','juice','eat','inject','nasal'].includes(route))return result({f:'dead',title:'Poisoning',m:`${m.n} must never go inside the body. ${route==='inject'?'Injecting':'Swallowing'} it caused severe poisoning.`},0);
+  if(med==='bleach'&&route==='skin')return result({f:'burn',m:'Disinfectant is concentrated. On the skin it irritated and burned it.'},0);
+  if(route==='surface')return result({f:'none',m:`${m.n} was wiped on the table, not given to the patient! ${m.how}`},0);
+  return result({f:'none',m:`Wrong way of taking it, so it did not work properly. ${m.how}`},c.ok[med]*.3);
+ }
+ if(dose==='low')return result({f:'none',m:'Too small a dose does not bring the desired effect. The patient did not get better.'},c.ok[med]*.3);
+ if(dose==='double'){const od=m.t==='t'?OD.herb:m.od;return result(od,0)}
+ if(dose==='stop'&&m.course){
+  if(med==='haloperidol')return result({f:'worse',m:'Antipsychotics must be taken at the prescribed dose for as long as the doctor says. Stopping early brought the symptoms back.'},.3);
+  return result({f:'resist',m:'Stopping antibiotics early left some bacteria alive. The patient became ill again and the bacteria became more resistant to the antibiotic.'},.2);
+ }
+ result(null,c.ok[med]);
+}
+const FT={dead:'The patient died',allergy:'Severe allergic reaction',bleed:'Stomach bleeding',liver:'Liver damage',sleep:'Dangerous drowsiness',side:'Side effects',resist:'Bacteria became resistant',worse:'The patient got worse',none:'No improvement',burn:'Skin burned'};
+const FM={dead:'dead',allergy:'rash',bleed:'worse',liver:'liver',sleep:'sleep',side:'sick',resist:'worse',worse:'worse',none:'sick',burn:'rash'};
+const FHP={dead:0,allergy:15,bleed:20,liver:20,sleep:25,side:40,resist:30,worse:25,none:S0=>S0,burn:30};
+function result(bad,okv){
+ clearInterval(tick);
+ S.done=true;paintList();
+ const {c,p,med,route,dose}=S;const name=p[1];
+ const missed=['age','allergy','bg'].filter(x=>!S.chk[x]);
+ let pts=Math.round(100*(okv||0))-S.refN*20-(okv?missed.length*5:0);pts=Math.max(0,pts);if(S.retry)pts=Math.round(pts/2);
+ const good=!bad&&okv>=1;
+ if(bad){G.stats.failed++;if(bad.f==='dead')G.stats.died++}else G.stats.cured++;
+ const coins=Math.round(pts/5);G.stats.pts+=pts;G.coins+=coins;save();pushScore();
+ const hpEnd=bad?(bad.f==='none'?S.hp:FHP[bad.f]):good?100:80;
+ const mood=bad?FM[bad.f]:'happy';
+ const title=bad?(bad.title||FT[bad.f]):good?`${name} is cured!`:`${name} feels a bit better`;
+ const cls=bad?(bad.f==='none'?'mid':'bad'):good?'good':'mid';
+ const gave=`${M[med].n}${M[med].t==='x'?'':' · '+(R[route]||'')+' · '+(DOSE[dose]||'')}`;
+ const bk=Object.keys(c.ok).filter(k=>c.ok[k]===1);const b0=M[bk[0]];
+ const best=(c.need==='m'&&c.start!=='m'?'Refer to hospital → ':'')+bk.map(k=>M[k].n).join(' or ')+(b0.r.length?` · ${R[b0.r[0]]} · ${DOSE.exact}`:'');
+ const pat=$('#pat');if(pat)pat.innerHTML=face(S.look,mood)+`<span class="nm">${esc(name)}</span>`;
+ const hpStart=S.hp;S.hp=hpEnd;
+ const r=document.createElement('div');r.className='res';
+ r.innerHTML=`<div class="rc ${cls}"><div class="top">${face(S.look,mood)}<div><h3>${esc(title)}</h3>${bad?.f==='dead'?'<svg class="flat" viewBox="0 0 300 36" aria-hidden="true"><path d="M0 18h90l10-14 10 28 10-14h180" stroke="#ff6a5a" stroke-width="3" fill="none"/></svg>':''}<div class="hpw" style="max-width:340px"><span style="font-size:13px;color:var(--mut);font-weight:900">Health</span><div class="hp"><i id="rhp" class="${hpStart>=70?'ok':''}" style="width:${hpStart}%"></i></div><b id="rhpn" style="color:#fff">${hpStart}%</b></div><div class="pts">+${pts} points · +🪙 ${coins}${S.retry?' (retry: half)':''}</div></div></div><div class="bd2">
+ <p>${bad?esc(bad.m):good?esc(`Correct! ${M[med].n} was the right choice, taken the right way at the right dose.`):esc((c.why&&c.why[med])||'An acceptable choice, but not the best one.')}</p>
+ ${S.refN?'<p style="color:var(--gold);margin:4px 0">−20 per unnecessary referral to hospital.</p>':''}
+ ${missed.length?`<p style="color:var(--gold);margin:4px 0">Checklist not finished: you didn’t check ${missed.map(x=>({age:'age',allergy:'allergies',bg:'background'})[x]).join(', ')}${okv?' (−5 each)':''}.</p>`:''}
+ ${M[med].t!=='x'?`<p style="font-size:14px;color:var(--mut);margin:4px 0">1 ${esc(M[med].n)} was used from your cabinet (${G.inv[med]||0} left).</p>`:''}
+ <div class="line"><b>You gave</b><span>${esc(gave)}</span></div>
+ <div class="line"><b>Best answer</b><span>${esc(best)}</span></div>
+ <div class="fact"><b>From the textbook:</b> ${esc(c.learn)}</div>
+ <div class="gnav"><button class="btn o" data-g="cats">Categories</button>${!good?`<button class="btn rd" data-g="retry">↻ Try again</button>`:''}<button class="btn" data-g="again">Next patient →</button></div></div></div>`;
+ gb.appendChild(r);
+ setTimeout(()=>{const b=$('#rhp');if(b){b.style.transition='width .9s';b.style.width=hpEnd+'%';b.className=hpEnd>=70?'ok':'';$('#rhpn').textContent=hpEnd+'%'}hpPaint()},150);
+}
+
+/* ---------- first-time guide ---------- */
+const GUIDE=[
+ ['doctor','Welcome, Doctor!','You work in Herman Loi’s clinic together with the Daifu. Patients arrive one by one, each with their own story.'],
+ ['pills','Stock your cabinet','Earn coins in the quizzes, then buy medicines in the cabinet. Every medicine you give is used up, even if the treatment fails. Tap 💊 Cabinet at the top any time while treating.'],
+ ['daifu','Everyone sees the Daifu first','Read the patient’s chat and their file. Tap the “Check” buttons to reveal their age, allergies and background.'],
+ ['scroll','Follow the doctor’s checklist','The checklist ticks itself as you go: listen, check, decide, choose the medicine, how to take it and the dose, then give it. Skipping checks costs points.'],
+ ['ambulance','Herbs or hospital?','If herbs can’t help, choose “Refer to hospital” and the ambulance takes the patient to Dr. Herman Loi. Refer a simple herbal case and you’ll get a suggestion to stay.'],
+ ['warn','See what happens','A right choice cures the patient and earns points and coins. A wrong one shows the consequences. Use “Try again” to learn from it.'],
+ ['hourglass','Don’t keep patients waiting','If you leave in the middle of a treatment, the patient waits in the waiting room. Their health drops, and after 4 minutes they leave untreated.']];
+function showGuide(i){
+ gb.querySelector('.gm')?.remove();
+ const m=document.createElement('div');m.className='gm';
+ const g=GUIDE[i];
+ m.innerHTML=`<div class="guide" role="dialog" aria-label="Guide"><div class="gi"><img src="a/${g[0]}.webp" alt=""></div><div class="gb"><div class="eyebrow">DOCTOR’S GUIDE · ${i+1} OF ${GUIDE.length}</div><h3>${g[1]}</h3><p>${g[2]}</p><div class="dots">${GUIDE.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="gnav" style="justify-content:center"><button class="btn o" data-gd="${i-1}" ${i?'':'disabled'}>← Back</button>${i<GUIDE.length-1?`<button class="btn" data-gd="${i+1}">Next →</button>`:`<button class="btn gr" data-gd="end">Start treating</button>`}</div><button class="btn o" data-gd="end" style="margin-top:10px;min-height:36px;padding:4px 14px;font-size:13px">Skip guide</button></div></div>`;
+ gb.appendChild(m);
+}
+
+gb.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const g=t.dataset.g;
+ if(t.dataset.gd!==undefined){const v=t.dataset.gd;if(v==='end'){G.done.guide=1;save();gb.querySelector('.gm')?.remove()}else showGuide(+v);return}
+ if(t.dataset.cat){newPatient(t.dataset.cat);return}
+ if(t.dataset.resume!==undefined){const q=G.queue.splice(+t.dataset.resume,1)[0];save();const p=P[q.i];startCase(p,{at:q.at,hp:qHP(q),chk:q.chk});S.cat='all';return}
+ if(g==='close'){closeGame();return}
+ if(g==='cab'){openShelfOv();return}
+ if(g==='guide'){showGuide(0);return}
+ if(g==='cats'){leaveCase();drawCats();return}
+ if(g==='again'){newPatient(S?.cat||'all');return}
+ if(g==='retry'){const p=S.p,cat=S.cat;startCase(p,{retry:true});S.cat=cat;return}
+ if(g==='stay'){t.closest('.gm').remove();drawVisit();return}
+ if(t.dataset.chk){S.chk[t.dataset.chk]=1;drawVisit();return}
+ if(t.dataset.med){const k=t.dataset.med;if(M[k].t!=='x'&&!(G.inv[k]>0)){openBuy(k);return}S.med=k;S.route=null;S.dose=null;drawVisit();return}
+ if(t.dataset.route){S.route=t.dataset.route;drawVisit();return}
+ if(t.dataset.dose){S.dose=t.dataset.dose;drawVisit();return}
+ if(g==='back'){S.step--;drawVisit();return}
+ if(g==='next1'){if(M[S.med].t==='x'){evaluate();return}S.step=2;drawVisit();return}
+ if(g==='next2'){S.step=3;drawVisit();return}
+ if(g==='give'){evaluate();return}
+});
+function openShelfOv(){openOv('Medicine cabinet',`<p style="margin-top:0">🪙 <b>${G.coins}</b> coins. Tap a medicine to buy it. Need coins? Close the game and take a quiz.</p><div class="shelf">${MK.map(k=>{const n=G.inv[k]||0;return `<button class="item" data-buy="${k}"><span class="tag ${M[k].t==='m'?'m':''}">${M[k].t==='m'?'Modern':'Herb'}</span>${medPic(k,M[k].n)}<b>${esc(M[k].n)}</b><small>${esc(M[k].cls)}</small><span class="row2"><span class="pr">🪙 ${PRICE[k]}</span><span class="st ${n?'':'z'}">${n?n+' in stock':'Used up'}</span></span></button>`}).join('')}</div>`)}
+
+/* ---------- page clicks ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ const d=t.dataset;
+ if(d.act==='play'){e.preventDefault();openGame();return}
+ if(d.act==='reg'||t.id==='meChip'){openReg();return}
+ if(d.act==='guest'){closeOv();toast('Playing as a guest. Register any time from the top bar.');return}
+ if(d.av){regAv=d.av;document.querySelectorAll('.avs button').forEach(b=>{b.classList.toggle('on',b.dataset.av===regAv);b.setAttribute('aria-pressed',b.dataset.av===regAv)});return}
+ if(d.buy){openBuy(d.buy);return}
+ if(d.pay){const k=d.pay,q=+d.q,c=PRICE[k]*q;if(G.coins>=c){G.coins-=c;G.inv[k]=(G.inv[k]||0)+q;save();toast(`Bought ${q}× ${M[k].n}`);paintTopic();if($('#game').classList.contains('on')&&$('#ovT').textContent.startsWith('Buy')){openShelfOv()}else openBuy(k)}return}
+ if(d.top){curTop=d.top;paintTopic();return}
+ if(d.bar){const b=$('#bar-'+d.bar);b.classList.toggle('open');t.setAttribute('aria-expanded',b.classList.contains('open'));return}
+ if(d.vid){if(!G.vid[d.vid]){G.vid[d.vid]=1;G.coins+=5;save();toast(`+5 coins · ${M[d.vid].n} video`);setTimeout(()=>{paintTopic();$('#bar-'+d.vid)?.classList.add('open')},300)}return}
+ if(d.slide){SL=+d.slide;drawSlides();return}
+ if(d.sl){SL=+d.sl;drawSlides();return}
+ if(t.id==='slPrev'){SL--;drawSlides();return}
+ if(t.id==='slNext'){SL++;drawSlides();return}
+ if(d.ans!==undefined){const box=t.closest('[data-mid]'),id=box.dataset.mid;
+  if(d.ans==='1'){t.classList.add('r');G.done[id]=1;G.coins+=25;save();toast('+25 coins · topic question');box.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(paintTopic,900)}
+  else{t.classList.add('w');t.disabled=true;toast('Not quite. Read the topic again and try another answer.',1)}return}
+ if(d.quiz){startQuiz(d.quiz);return}
+ if(d.qa!==undefined){if(Q.ans!==null)return;Q.ans=+d.qa;if(Q.qs[Q.i].o[Q.ans][1])Q.score++;drawQuiz();return}
+ if(t.id==='qnext'){Q.i++;Q.ans=null;drawQuiz();return}
+ if(d.go){if($('#game').classList.contains('on'))closeGame();ov.classList.remove('on');document.body.style.overflow='';document.getElementById(d.go)?.scrollIntoView();return}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.contains('on'))closeOv();else if($('#game').classList.contains('on'))closeGame()}if(ov.classList.contains('on')&&$('#ovT').textContent.startsWith('Slides')){if(e.key==='ArrowRight'&&SL<NS){SL++;drawSlides()}if(e.key==='ArrowLeft'&&SL>1){SL--;drawSlides()}}});
+addEventListener('pagehide',()=>{if(S&&!S.done){G.queue.push({i:P.indexOf(S.p),at:S.at,hp:S.hp,t:Date.now(),chk:S.chk});S=null;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}});
+
+/* ---------- account and leaderboard ---------- */
+const AVS=['doctor','daifu','pill','flask'];
+let regAv='doctor';
+function avImg(a){return `<img src="a/${AVS.includes(a)?a:'doctor'}.webp" alt="">`}
+function openReg(){
+ const p=G.profile||{};regAv=p.av||'doctor';
+ openOv(p.name?'Your doctor account':'Register your doctor account',`<form class="reg" id="regForm" novalidate><p style="margin-top:0">Create a doctor name to save your results and join the leaderboard. No password is needed.</p>
+ <label for="rgName">Doctor name</label><input id="rgName" maxlength="20" autocomplete="nickname" placeholder="e.g. Dr. Aina" value="${esc(p.name||'')}" required>
+ <label for="rgCls">Class (optional)</label><input id="rgCls" maxlength="16" placeholder="e.g. 5 Sains 1" value="${esc(p.cls||'')}">
+ <label>Choose your badge</label><div class="avs">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===regAv?'on':''}" aria-label="${a}" aria-pressed="${a===regAv}">${avImg(a)}</button>`).join('')}</div>
+ <p id="rgErr" style="color:#ffb0a6;min-height:1.4em;margin:10px 0 0"></p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="submit">${p.name?'Save changes':'Create account'}</button>${p.name?'':'<button class="btn o" type="button" data-act="guest">Play as guest</button>'}</div>
+ <p style="font-size:13px;color:var(--mut);margin:12px 0 0">Your doctor name, class and results are shown on the leaderboard to everyone who opens this page.</p></form>`);
+ setTimeout(()=>$('#rgName')?.focus(),50);
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='regForm')return;e.preventDefault();
+ const n=$('#rgName').value.trim().replace(/\s+/g,' '),c=$('#rgCls').value.trim();
+ if(n.length<2){$('#rgErr').textContent='Please enter a doctor name of at least 2 letters.';$('#rgName').focus();return}
+ const isNew=!G.profile;G.profile={name:n,cls:c,av:regAv};save();closeOv();toast(isNew?`Welcome, ${n}!`:'Account saved');pushScore();renderBoard();
+});
+let DB=null,ME=null,ROWS=[],BST='wait',writing=false,again=false;
+function myRow(){const s=G.stats,t=s.cured+s.failed;return {name:G.profile.name,cls:G.profile.cls||'',av:G.profile.av||'doctor',cured:s.cured,treated:t,acc:t?Math.round(s.cured/t*100):0,pts:s.pts,at:Date.now()}}
+async function pushScore(){
+ if(!DB||!ME||!G.profile)return renderBoard();
+ if(writing){again=true;return}
+ writing=true;
+ try{await DB.doc('board/'+ME).set(myRow());BST='live'}catch(e){BST='local'}
+ writing=false;renderBoard();if(again){again=false;pushScore()}
+}
+function renderBoard(){
+ const chip=$('#meName');if(chip)chip.textContent=G.profile?G.profile.name:'Register';
+ let rows=ROWS.map(r=>({...r}));
+ const mine=G.profile?myRow():null;
+ if(mine){const i=ME?rows.findIndex(r=>r.id===ME):-1;if(i>=0)rows[i]={...mine,id:ME,me:1};else rows.push({...mine,id:'me',me:1,local:BST!=='live'})}
+ rows=rows.filter(r=>r&&r.name).sort((a,b)=>(b.cured||0)-(a.cured||0)||(b.acc||0)-(a.acc||0)||(b.pts||0)-(a.pts||0));
+ const st={wait:['','Connecting to the leaderboard…'],live:['on','Live leaderboard · shared with everyone who opens this page'],local:['loc','Your results are saved on this device only. To appear for everyone, sign in to Claude and ask the page owner to invite you.'],off:['loc','Sign in to Claude to see the shared leaderboard. Your own results are shown below.']}[BST];
+ $('#bstat').innerHTML=`<span><span class="dot ${st[0]}"></span>${st[1]}</span>`;
+ const top=rows.slice(0,3),ord=[1,0,2],icons=['trophy','medal','medal'];
+ $('#podium').innerHTML=top.length?ord.filter(i=>top[i]).map(i=>{const r=top[i];return `<div class="pod p${i+1}" style="min-height:${[230,200,180][i]}px"><img src="a/${icons[i]}.webp" alt=""><div class="rk">${i+1}</div><div class="av">${avImg(r.av)}</div><b>${esc(r.name)}${r.me?' (you)':''}</b><span>${r.cured||0} cured · ${r.acc||0}%</span></div>`}).join(''):'<p style="grid-column:1/-1;text-align:center;color:#d8cdf0">No doctors yet. Treat a patient to be the first!</p>';
+ $('#lbody').innerHTML=rows.slice(0,100).map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td class="n">${esc(r.name)}${r.me?' (you)':''}${r.cls?`<br><small style="font-weight:400;color:#d8cdf0">${esc(r.cls)}</small>`:''}</td><td>${r.cured||0}</td><td class="hide">${r.treated||0}</td><td><span class="acc"><i style="width:${Math.max(4,(r.acc||0)*.6)}px"></i>${r.acc||0}%</span></td><td class="hide">${r.pts||0}</td></tr>`).join('');
+}
+async function boardInit(){
+ renderBoard();
+ const to=setTimeout(()=>{if(BST==='wait'){BST='off';renderBoard()}},10000);
+ try{
+  DB=await window.claude?.use?.('db');const U=await window.claude?.use?.('user');
+  if(!DB){clearTimeout(to);BST='off';renderBoard();return}
+  ME=U?await U.id():null;
+  DB.collection('board').onSnapshot(snap=>{clearTimeout(to);ROWS=snap.docs.map(d=>({id:d.id,...d.data()}));if(BST==='wait'||BST==='off')BST=G.profile&&ME&&!ROWS.find(r=>r.id===ME)?'wait':'live';renderBoard();if(G.profile&&ME&&!ROWS.find(r=>r.id===ME))pushScore()},err=>{clearTimeout(to);BST='off';renderBoard()});
+ }catch(e){clearTimeout(to);BST='off';renderBoard()}
+}
+
+/* ---------- boot ---------- */
+function start(d){
+ let s=d&&d.coins!==undefined?d:null;
+ if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(!s){try{const old=JSON.parse(localStorage.getItem('hlclinic-v1')||'null');if(old&&old.inv){s={inv:old.inv}}}catch(e){}}
+ if(s)G=Object.assign(G,s,{stats:Object.assign({},G.stats,s.stats||{})});
+ G.queue=(G.queue||[]).filter(q=>P[q.i]);
+ paintTopic();paint();sweep();boardInit();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
