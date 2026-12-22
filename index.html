@@ -235,6 +235,7 @@ img{display:block;max-width:100%}
 .topic.paper .th p{color:#6e5642}
 .flow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .flow span{flex:1;min-width:150px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14.5px}
+.paper .btn.o{color:var(--brown);border-color:#b89a68}
 .paper .flow span{background:#fffaf0;border-color:#d9c79f}
 .bar{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#0f1d30;overflow:hidden}
 .paper .bar{background:#fffaf0;border-color:#d9c79f}
@@ -327,7 +328,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="podium" id="podium"></div>
  <div style="overflow-x:auto"><table class="lb"><thead><tr><th>#</th><th>Doctor</th><th>Cured</th><th class="hide">Treated</th><th>Accuracy</th><th class="hide">Points</th></tr></thead><tbody id="lbody"></tbody></table></div>
 </div></section>
-<footer><div class="w"><span>A learning game for Form 5 Chemistry, 5.4 Medicines. Patients are made up. Characters, backgrounds and photos come from the class slides (photos from Wikimedia Commons); grape seed, green tea, lavender, morphine and streptomycin are drawn illustrations. Real medicine must be prescribed by a doctor.</span><span>Progress is saved in this browser.</span></div></footer>
+<footer><div class="w"><span>A learning game for Form 5 Chemistry, 5.4 Medicines. Patients are made up. Characters, backgrounds and most photos come from the class slides (photos from Wikimedia Commons). Extra photos from Wikimedia Commons: green tea by Robert Donovan (CC BY 2.0); lavender by Sten Porse, grape seeds by Agne27 and morphine vial by Vaprotan (CC BY-SA 3.0); streptomycin flasks in Waksman’s laboratory (public domain). Real medicine must be prescribed by a doctor.</span><span>Progress is saved in this browser.</span></div></footer>
 
 <style>
 .ov{position:fixed;inset:0;z-index:60;background:#050b14e8;display:none;overflow:auto;overscroll-behavior:contain}
@@ -638,7 +639,7 @@ const PLACEN={hosp:'HERMAN LOI’S HOSPITAL · WARD',clinic:'HERMAN LOI’S HOSP
 
 
 /* ---------- medicine pictures, prices, videos ---------- */
-Object.assign(M.grapeseed,{img:'m-grapeseed.svg'});Object.assign(M.greentea,{img:'m-greentea.svg'});Object.assign(M.lavender,{img:'m-lavender.svg'});Object.assign(M.morphine,{img:'m-morphine.svg'});Object.assign(M.streptomycin,{img:'m-streptomycin.svg'});
+Object.assign(M.grapeseed,{img:'p-grapeseed.jpg'});Object.assign(M.greentea,{img:'p-greentea.jpg'});Object.assign(M.lavender,{img:'p-lavender.jpg'});Object.assign(M.morphine,{img:'p-morphine.jpg'});Object.assign(M.streptomycin,{img:'p-streptomycin.jpg'});
 M.refer.img=null;M.none.img=null;
 const imgSrc=m=>m.img?('a/'+(m.img.includes('.')?m.img:m.img+'.webp')):null;
 const medPic=(k,alt='')=>{const m=M[k],s=imgSrc(m);return s?`<img src="${s}" alt="${esc(alt)}" loading="lazy">`:svgIco[m.ico](m.c||'#eef')};
