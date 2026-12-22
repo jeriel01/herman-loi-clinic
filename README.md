@@ -4,4 +4,4 @@ A learning game for Form 5 Chemistry, 5.4 Medicines. Study medicines, earn coins
 
 Open index.html, or visit the GitHub Pages site.
 
-Note: the shared leaderboard only works on the claude.ai version; here scores are saved on each player's device.
+
