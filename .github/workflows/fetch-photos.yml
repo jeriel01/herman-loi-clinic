@@ -1,0 +1,44 @@
+name: Fetch medicine photos
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fetch-photos.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos from Wikimedia Commons
+        run: |
+          set -u
+          UA="HermanLoiClinic/1.0 (https://github.com/${GITHUB_REPOSITORY}; school project)"
+          echo "# Photo credits (Wikimedia Commons)" > a/CREDITS.md
+          while IFS='|' read -r key file; do
+            [ -z "$key" ] && continue
+            api="https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&titles=File:${file}"
+            json=$(curl -sL -A "$UA" "$api")
+            url=$(echo "$json" | jq -r '.query.pages[].imageinfo[0].thumburl // empty')
+            if [ -z "$url" ]; then echo "MISSING: $file"; continue; fi
+            curl -sL -A "$UA" "$url" -o "a/p-${key}.jpg"
+            artist=$(echo "$json" | jq -r '.query.pages[].imageinfo[0].extmetadata.Artist.value // "unknown"' | sed 's/<[^>]*>//g' | tr -s ' \n' ' ')
+            lic=$(echo "$json" | jq -r '.query.pages[].imageinfo[0].extmetadata.LicenseShortName.value // "see source"')
+            page=$(echo "$json" | jq -r '.query.pages[].imageinfo[0].descriptionurl // empty')
+            echo "- ${key}: \"${file}\" by ${artist}, ${lic}, ${page}" >> a/CREDITS.md
+            echo "OK: $key <- $file ($(stat -c%s a/p-${key}.jpg) bytes)"
+          done <<'LIST'
+          greentea|Small_cup_of_green_tea.jpg
+          lavender|Lavandula-angustifolia-flowering.JPG
+          grapeseed|Grape_seeds.JPG
+          morphine|Morphine_vial.JPG
+          streptomycin|Waksman_laboratory.jpg
+          LIST
+          cat a/CREDITS.md
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add a/p-*.jpg a/CREDITS.md
+          git diff --cached --quiet || git commit -m "Add real medicine photos from Wikimedia Commons"
+          git push
