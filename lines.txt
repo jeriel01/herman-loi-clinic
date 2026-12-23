@@ -1,0 +1,12 @@
+01|In the clinic, one choice can change everything.
+02|Welcome to Herman Loi's Clinic Room.
+03|A medicine game for Form Five Chemistry.
+04|Study twenty six real medicines, with videos.
+05|Earn coins in quizzes, and stock your cabinet.
+06|Every patient visits the Daifu first.
+07|Check their file. Choose the herb, the method, and the dose.
+08|Herbs not enough? Send them to the hospital.
+09|Choose wrong, and see the consequences.
+10|Choose right, and cure them.
+11|Fifty nine patients. Twenty six medicines. One clinic.
+12|Herman Loi's Clinic Room. Play free now.

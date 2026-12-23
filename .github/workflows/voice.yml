@@ -1,0 +1,37 @@
+name: Make promo narration
+on:
+  push:
+    branches: [promo-voice]
+    paths: ['lines.txt', '.github/workflows/voice.yml']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install Piper (open-source text-to-speech) and an English voice
+        run: |
+          pip install piper-tts==1.2.0
+          mkdir -p voice
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ryan/high
+          curl -sL -o voice/v.onnx "$base/en_US-ryan-high.onnx"
+          curl -sL -o voice/v.onnx.json "$base/en_US-ryan-high.onnx.json"
+          ls -la voice
+      - name: Speak each line
+        run: |
+          mkdir -p vo
+          while IFS='|' read -r n text; do
+            [ -z "$n" ] && continue
+            echo "$text" | piper --model voice/v.onnx --length_scale 0.95 --sentence_silence 0.15 --output_file "vo/$n.wav"
+          done < lines.txt
+          ls -la vo
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add vo/*.wav
+          git commit -m "Promo narration audio"
+          git push
